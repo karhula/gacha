@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>無駄発明ガチャ</title>
-<meta name="claude:search" content="昔ながらのカプセルトイ自販機を3Dで再現したガチャ。湯コインを入れてハンドルを回すとカプセルが出て、開けると役に立たない発明が1つ、試作品のおもちゃと説明カードつきで出てくる。全100種で無駄度は3段階、出た発明は図鑑の棚に並び、配布用のQRコードも表示できる。色あせた赤い筐体、ひすい色のタイル壁とホーロー看板、ブリキふうのおもちゃで、昭和の印刷物のような色合いの画面。ガチャガチャ、ガチャポン、カプセルトイ、くじ引きの仲間。">
-<meta name="description" content="昔ながらのカプセルトイを3Dで再現した無駄発明ガチャ。コインを入れてハンドルを回すと、役に立たない発明が100種のなかから1つ出てきます。">
+<meta name="claude:search" content="昔ながらのカプセルトイ自販機を3Dで再現したガチャ。湯コインを入れるとハンドルが回ってカプセルが出て、開けると役に立たない発明が1つ、試作品のおもちゃと説明カードつきで出てくる。全100種で無駄度は3段階、出た発明は図鑑の棚に並び、配布用のQRコードも表示できる。色あせた赤い筐体、ひすい色のタイル壁とホーロー看板、ブリキふうのおもちゃで、昭和の印刷物のような色合いの画面。ガチャガチャ、ガチャポン、カプセルトイ、くじ引きの仲間。">
+<meta name="description" content="昔ながらのカプセルトイを3Dで再現した無駄発明ガチャ。コインを入れるとハンドルが回り、役に立たない発明が100種のなかから1つ出てきます。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23fff'/%3E%3Cpath d='M4 32a28 28 0 0 0 56 0z' fill='%23cf3a22'/%3E%3Ccircle cx='32' cy='32' r='28' fill='none' stroke='%232a1c12' stroke-width='4'/%3E%3Cpath d='M4 32h56' stroke='%232a1c12' stroke-width='4'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -68,7 +68,7 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 #bottom.off #action{pointer-events:none}
 #hint{margin:0;padding:6px 14px;background:var(--paper);border:1.5px solid var(--ink);border-radius:3px;box-shadow:2px 2px 0 rgba(42,28,18,.55);font-size:14px;font-weight:700;letter-spacing:.06em;text-align:center}
 #hint.warn{border-color:var(--red);color:var(--red)}
-#prog{width:min(240px,60vw);height:6px;border:1px solid var(--ink);background:var(--paper);border-radius:999px;overflow:hidden;visibility:hidden}
+#prog{display:none;width:min(240px,60vw);height:6px;border:1px solid var(--ink);background:var(--paper);border-radius:999px;overflow:hidden;visibility:hidden}
 #prog.on{visibility:visible}
 #prog i{display:block;height:100%;width:0;background:var(--red)}
 #action{pointer-events:auto;min-width:min(280px,76vw);min-height:54px;border:2.5px solid var(--ink);border-radius:12px;background:var(--red);color:#fff3d6;font-size:20px;letter-spacing:.12em;box-shadow:4px 5px 0 var(--ink);touch-action:none}
@@ -506,7 +506,7 @@ const texDial=makeTex(512,512,(g,w)=>{
 const texHow=makeTex(440,600,(g,w,h)=>{
   g.fillStyle='#f3e7c3'; g.fillRect(0,0,w,h); g.fillStyle='#c93a22'; g.fillRect(0,0,w,112);
   g.fillStyle='#fff'; g.textAlign='center'; g.textBaseline='middle'; g.font=DW()+' 60px '+DF; g.fillText('あそびかた',w/2,60);
-  ['湯コインを入れる','ハンドルを右へ回す','カプセルを開ける'].forEach((s,i)=>{
+  ['湯コインを入れる','ハンドルが回る','カプセルを開ける'].forEach((s,i)=>{
     const y=196+i*118; g.fillStyle='#1f3158'; g.beginPath(); g.arc(58,y,36,0,Math.PI*2); g.fill();
     g.fillStyle='#fff'; g.textAlign='center'; g.font=DW()+' 44px '+DF; g.fillText(String(i+1),58,y+3);
     g.fillStyle='#2a1c12'; g.textAlign='left'; fit(g,s,w-130,40); g.fillText(s,108,y+2);
@@ -1045,7 +1045,7 @@ function runTweens(dt){ for(let i=tweens.length-1;i>=0;i--){ const tw=tweens[i];
 // ---------- state ----------
 const hint=$('#hint'), action=$('#action'), bottom=$('#bottom'), prog=$('#prog'), progI=$('#prog i'), card=$('#card');
 let state='idle', progress=0, dialDeg=0, tickAcc=0, ticks=0, autoTurn=0, holding=false, current=null, toy=null, viewMode='wide', drag=null, hintTimer=0, clockT=0;
-const UI={ idle:['湯コインをタップして入れる','コインを入れる'], coin:['チャリン…',null], ready:['ハンドルを右へぐるっと回す','まわす'], dispensing:['ガチャ、ガチャ…',null], out:['カプセルをタップして開ける','あける'], opening:['',null], reveal:['',null], reset:['',null], peek:['',null] };
+const UI={ idle:['湯コインをタップして入れる','コインを入れる'], coin:['チャリン…',null], ready:['ガチャ、ガチャ…',null], dispensing:['ガチャ、ガチャ…',null], out:['カプセルをタップして開ける','あける'], opening:['',null], reveal:['',null], reset:['',null], peek:['',null] };
 function setState(s){
   state=s; const u=UI[s]; hint.textContent=u[0]; hint.hidden=!u[0]; hint.classList.remove('warn'); hintTimer=0;
   if(u[1]) action.textContent=u[1]; action.disabled=!u[1];
@@ -1081,7 +1081,7 @@ function insertCoin(){
   const ry1=Math.ceil((ry0-Math.PI/2)/Math.PI)*Math.PI+Math.PI/2;
   tween(0.55,k=>{ const e=eIO(k), a=(1-e)*(1-e), b=2*(1-e)*e, c=e*e; coin.position.set(a*p0.x+b*p1.x+c*p2.x,a*p0.y+b*p1.y+c*p2.y,a*p0.z+b*p1.z+c*p2.z); coin.rotation.y=lerp(ry0,ry1,e); coin.scale.setScalar(lerp(COIN_S,1,e)); },()=>{
     sfx.coin(); buzz(15);
-    tween(0.22,k=>{ coin.position.z=lerp(FRONT+0.15,FRONT-0.1,k); },()=>{ coin.visible=false; progress=0; tickAcc=0; setState('ready'); });
+    tween(0.22,k=>{ coin.position.z=lerp(FRONT+0.15,FRONT-0.1,k); },()=>{ coin.visible=false; progress=0; tickAcc=0; setState('ready'); autoTurn=360; });
   });
 }
 function lockedWiggle(){ sfx.lock(); warn('先に湯コインを入れてください'); const base=-dialDeg*Math.PI/180; tween(0.3,k=>{ dial.rotation.z=base+Math.sin(k*Math.PI*3)*0.09*(1-k); }); }
@@ -1155,7 +1155,7 @@ function again(){
   tween(0.35,k=>{ t0.scale.setScalar(Math.max(0.001,(1-eIO(k))*TOY_S)); backdrop.material.opacity=0.76*(1-k); burst.material.opacity=o0*(1-k); },()=>{ anchor.remove(t0); disposeToy(t0); backdrop.visible=false; });
   addCapsule(randKind(),true);
   coin.visible=true; coin.position.copy(COIN_HOME); coin.rotation.set(0,0,0); coin.scale.setScalar(0.001); tween(0.4,k=>coin.scale.setScalar(Math.max(0.001,eBack(k)*COIN_S)));
-  after(0.45,()=>setState('idle'));
+  after(0.45,()=>{ setState('idle'); insertCoin(); });
 }
 
 // ---------- camera + layout ----------
@@ -1185,7 +1185,7 @@ canvas.addEventListener('pointerdown',e=>{
   ensureAudio(); try{ canvas.setPointerCapture(e.pointerId); }catch(err){}
   if(state==='idle'&&hit(e,[coin])){ insertCoin(); return; }
   if(state==='out'&&current&&hit(e,[current,pocketHit])){ openCapsule(); return; }
-  if((state==='ready'||state==='idle')&&hit(e,[dialHit])){ if(state==='ready') drag={mode:'dial',a:dialAngleAt(e),moved:0,t:performance.now()}; else lockedWiggle(); return; }
+  if((state==='ready'||state==='idle')&&hit(e,[dialHit])){ if(state==='ready') drag={mode:'dial',a:dialAngleAt(e),moved:0,t:performance.now()}; else insertCoin(); return; }
   if((state==='peek'||state==='reveal')&&toy){ drag={mode:'toy',x:e.clientX}; return; }
   drag={mode:'orbit',x:e.clientX,y:e.clientY};
 });
