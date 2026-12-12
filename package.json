@@ -1,0 +1,12 @@
+{
+  "name": "muda-hatsumei-gacha",
+  "version": "1.0.0",
+  "private": true,
+  "description": "昔ながらのカプセルトイを3Dで再現した「無駄発明ガチャ」",
+  "scripts": {
+    "gen": "node build.js"
+  },
+  "devDependencies": {
+    "qrcode-generator": "1.4.4"
+  }
+}
