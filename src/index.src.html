@@ -50,13 +50,13 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .chip{border:2px solid var(--ink);background:var(--paper);border-radius:7px;box-shadow:2px 2px 0 var(--ink);padding:7px 12px;font-size:13px;line-height:1;min-height:36px;white-space:nowrap}
 .chip b{color:var(--red);font-variant-numeric:tabular-nums}
 .chip.muted{text-decoration:line-through;opacity:.55}
-@media (max-width:430px){#top{gap:8px}.brand{gap:7px;padding:3px 9px 3px 4px}.brand .num{width:30px;height:30px;font-size:12px}.brand h1{font-size:15px}.tools{gap:6px}.chip{padding:7px 7px;font-size:12px}}
-@media (max-width:380px){.brand h1{font-size:14px}}
+@media (max-width:430px){#top{gap:8px}.brand{gap:7px;padding:3px 10px}.brand .num{display:none}.brand h1{font-size:14px}.tools{gap:6px}.chip{padding:7px 7px;font-size:12px}}
+@media (max-width:380px){.brand h1{font-size:13px}}
 </style>
 <header id="top">
-  <div class="brand"><span class="num d">08</span><div><small>AI魔法の湯</small><h1 class="d">無駄発明ガチャ</h1></div></div>
+  <div class="brand"><span class="num d">08</span><div><small>AIまほうのゆ</small><h1 class="d">むだはつめいガチャ</h1></div></div>
   <div class="tools">
-    <button class="chip" id="zukanBtn" type="button">図鑑 <b class="d" id="zCount">0</b>/100</button>
+    <button class="chip" id="zukanBtn" type="button">ずかん <b class="d" id="zCount">0</b>/100</button>
     <button class="chip" id="qrBtn" type="button" aria-label="配布用QRを表示">QR</button>
     <button class="chip" id="muteBtn" type="button" aria-pressed="false" aria-label="音を切る">♪</button>
   </div>
@@ -76,10 +76,21 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 #action[disabled]{opacity:.45}
 </style>
 <footer id="bottom">
-  <p id="hint" role="status">湯コインをタップして入れる</p>
+  <p id="hint" role="status">ゆコインをタップして入れる</p>
   <div id="prog"><i></i></div>
   <button id="action" class="d" type="button">コインを入れる</button>
 </footer>
+
+<style>
+#demoBar{position:fixed;left:50%;top:calc(64px + env(safe-area-inset-top));transform:translateX(-50%);display:none;padding:6px 14px;background:var(--red);color:#fff3d6;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);border-radius:4px;font-size:13px;letter-spacing:.08em;white-space:nowrap;pointer-events:none;animation:demoBlink 1.6s ease-in-out infinite}
+#demoBar.on{display:block}
+@keyframes demoBlink{0%,100%{opacity:1}50%{opacity:.6}}
+#demoBtn{position:fixed;right:calc(16px + env(safe-area-inset-right));bottom:calc(86px + env(safe-area-inset-bottom));min-height:34px;padding:6px 10px;font-size:12px}
+#demoBtn.live{background:var(--red);color:#fff3d6}
+#demoBtn.off{display:none}
+</style>
+<div id="demoBar" class="d" role="status">デモ中　がめんにさわるとあそべます</div>
+<button class="chip" id="demoBtn" type="button" aria-label="デモモードを始める">デモ</button>
 
 <style>
 #card{position:fixed;left:0;right:0;bottom:0;padding:0 12px calc(12px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .45s cubic-bezier(.2,.9,.25,1);pointer-events:none}
@@ -103,14 +114,14 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 </style>
 <section id="card" aria-live="polite">
   <div class="sheet">
-    <div class="c-head"><span id="cNo">無駄発明 第001号</span><span id="cNew" class="c-new d" hidden>初登場</span></div>
-    <h2 id="cName">番台型しゃっくり止め機</h2>
-    <p id="cDesc">番台に座った気分になれる箱。しゃっくりは止まらない。</p>
+    <div class="c-head"><span id="cNo">むだはつめい 1ごう</span><span id="cNew" class="c-new d" hidden>はじめて！</span></div>
+    <h2 id="cName">ばんだいがたしゃっくりとめき</h2>
+    <p id="cDesc">ばんだいにすわったきぶんになれるはこ。しゃっくりはとまらない。</p>
     <div class="c-foot">
-      <div class="c-rank">無駄度<span id="cStars">★☆☆</span><span id="cTier" class="d">ふつうに無駄</span></div>
-      <div class="hanko d" aria-hidden="true">無駄</div>
+      <div class="c-rank">むだど<span id="cStars">★☆☆</span><span id="cTier" class="d">ふつうにむだ</span></div>
+      <div class="hanko d" aria-hidden="true">むだ</div>
     </div>
-    <button id="again" class="d" type="button">もう一回まわす</button>
+    <button id="again" class="d" type="button">もう1かいまわす</button>
   </div>
 </section>
 
@@ -122,6 +133,7 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .z-head h2{margin:0;font-size:20px;color:var(--red)}
 #zSub{margin:3px 0 0;font-size:12px;letter-spacing:.04em}
 #zSub b{font-size:16px;color:var(--navy)}
+.z-rank{white-space:nowrap}
 .z-bar{height:12px;margin:0 16px 4px;border:2px solid var(--ink);border-radius:999px;background:#fff;overflow:hidden;flex:none}
 .z-bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(-45deg,var(--red) 0 8px,#e8674f 8px 16px);transition:width .6s}
 .z-list{flex:1;overflow-y:auto;padding:0 16px 14px;touch-action:pan-y;-webkit-overflow-scrolling:touch}
@@ -147,10 +159,10 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 </style>
 <div id="zukan" role="dialog" aria-modal="true" aria-labelledby="zTitle">
   <div class="z-box">
-    <div class="z-head"><div><h2 id="zTitle" class="d">無駄発明図鑑</h2><p id="zSub">まずは1回まわしてみよう</p></div><button class="chip" id="zClose" type="button">とじる</button></div>
+    <div class="z-head"><div><h2 id="zTitle" class="d">むだはつめいずかん</h2><p id="zSub">まずは1かいまわしてみよう</p></div><button class="chip" id="zClose" type="button">とじる</button></div>
     <div class="z-bar"><i id="zBar"></i></div>
     <div class="z-list" id="zList"></div>
-    <div class="z-foot"><span>タップでアイテムをもう一度。ドラッグで回せます</span><button class="linkbtn" id="zReset" type="button">図鑑をリセット</button></div>
+    <div class="z-foot"><span>タップするとアイテムがもういちど見られるよ</span><button class="linkbtn" id="zReset" type="button">ずかんをリセット</button></div>
   </div>
 </div>
 
@@ -173,11 +185,11 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 @media (min-width:900px) and (min-aspect-ratio:1/1){#qrTag{display:flex}}
 #qrTag.none,#qrTag.off{display:none}
 </style>
-<button id="qrTag" type="button" aria-label="配布用QRを大きく表示"><canvas id="qrMini"></canvas><span class="d">スマホで回す</span></button>
+<button id="qrTag" type="button" aria-label="配布用QRを大きく表示"><canvas id="qrMini"></canvas><span class="d">スマホでまわす</span></button>
 <div id="qr" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
   <div class="q-box">
-    <h2 id="qrTitle" class="d">スマホでも回せます</h2>
-    <p>カメラで読み取ると、同じガチャが開きます。</p>
+    <h2 id="qrTitle" class="d">スマホでもまわせます</h2>
+    <p>カメラでよみとると、おなじガチャであそべます。</p>
     <canvas id="qrBig"></canvas>
     <p id="qrFail" hidden>QRを作れませんでした。通信を確かめて開き直してください。</p>
     <p id="qrLink"></p>
@@ -196,7 +208,7 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 #veil.off{opacity:0;pointer-events:none}
 #veil p{margin:0;font-size:14px;letter-spacing:.2em;line-height:2}
 </style>
-<div id="veil"><p id="veilMsg">ガチャを準備しています…</p></div>
+<div id="veil"><p id="veilMsg">ガチャをじゅんびしています…</p></div>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script async src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js" onload="window.__qrReady&&window.__qrReady()"></script>
@@ -214,109 +226,109 @@ const T=THREE;
 /*INV_START*/
 // [tier, name, description]  tier: 1 = ふつうに無駄, 2 = かなり無駄, 3 = 究極の無駄
 const INV=[
-[1,'番台型しゃっくり止め機','番台に座った気分になれる箱。しゃっくりは止まらない。'],
-[1,'ぬるくならない風呂桶','お湯を入れなければ、永久にぬるくならない。からっぽ専用。'],
-[1,'片方だけ乾くドライヤー','右半分だけ完璧に乾く。左はご自分でどうぞ。'],
-[1,'自動で裏返るバスタオル','拭こうとした瞬間、濡れている面に裏返る。'],
-[1,'牛乳瓶のフタ専用金庫','暗証番号は8桁。入るのはフタ1枚。'],
-[1,'湯気カウンター','立ちのぼる湯気を一本ずつ数える。現在の記録は「たくさん」。'],
-[1,'木でできたチョコ風下足札','見た目はチョコ、素材は木。つまり下足札。'],
-[1,'石けんが入らない泡立てネット','目が細かすぎて石けんが入らない。泡は立たない。'],
-[1,'風呂上がり専用時計','風呂上がりにしか動かない。いつ上がったかは教えてくれない。'],
-[1,'逆さ富士メガネ','かけるとペンキ絵の富士山が逆さに見える。番台さんも逆さに見える。'],
-[1,'のれんくぐり練習機','自宅でのれんをくぐる練習ができる。本番との違いはない。'],
-[1,'気持ち表示の体重計','体重のかわりに「まあまあ」「そこそこ」と出る。'],
-[1,'自宅用・整理券発行機','自分の家のイスに座るのに、整理券が要るようになる。'],
-[1,'牛乳だけ抜くストロー','コーヒー牛乳から牛乳だけを吸い出す。成功した者はいない。'],
-[1,'忘れ物が増えるロッカー','開けるたびに、知らない靴下が片方入っている。'],
-[1,'カポーン専用スピーカー','桶の音しか再生できない。音質は最高。'],
-[1,'俳句で知らせる湯温計','湯加減を五七五で教えてくれる。季語のせいで温度がわからない。'],
-[1,'背中に届かない孫の手','あと3センチ足りない設計。'],
-[1,'扇風機の前で「あー」代行機','あなたのかわりに「あー」と言ってくれる。扇風機は別売り。'],
-[1,'見るだけ入浴剤','袋を開けずに眺めるタイプ。効能は「気のせい」。'],
-[1,'曇ったままの鏡','最初から曇っているので、曇る心配がない。'],
-[1,'かざりの湯船の栓','抜いても何も起きない。安心。'],
-[1,'「いい湯だな」下駄','一歩ごとに「いい湯だな」と言う。百歩で百回。止め方はない。'],
-[1,'髪の毛を数えるクシ','とかすたびに本数を読み上げる。途中で必ず数え間違える。'],
-[1,'水風呂の勇気貯金箱','水風呂に入る勇気をためておける。引き出しはできない。'],
-[1,'頭のタオル角度計','頭にのせたタオルの角度を測る。最適値は「だいたい」。'],
-[1,'自分の番台キット','番台は入っていない。座布団だけ入っている。'],
-[1,'自動うちわ（手動）','自分であおぐと、自動で風がくる。'],
-[1,'片耳だけのしずく耳栓','しずくの音が半分になる。残りの耳でよく聞こえる。'],
-[1,'赤と青を入れ替えるシール','カランの赤と青を入れ替える。貼ったことは自分が忘れる。'],
-[1,'石けん箱の箱','石けん箱をしまうための箱。それをしまう箱は別売り。'],
-[1,'風呂桶ヘルメット','かぶると声がよく響く。守ってはくれない。'],
-[1,'のぼせ予報','明日ののぼせ確率を発表する。毎日「ところによりのぼせ」。'],
-[1,'湯けむり保存ビン','湯気を持ち帰れる。家で開けると、ただの空きビン。'],
-[1,'銭湯用の押しても何も起きないボタン','銭湯で押しても、何も起きない。家で押しても同じ。'],
-[1,'脱衣かご占い機','かごの中身を占う。「服が入っています」と必ず当てる。'],
-[2,'全自動・背中流さない機','背中のうしろまで来て、何もせずに帰っていく。'],
-[2,'富士山を少し右に寄せるリモコン','ボタンを押すと、ペンキ絵の富士山が気持ちだけ右に寄る。'],
-[2,'AIのぼせ判定機','顔を見せると「のぼせています」と判定する。入浴前でも判定する。'],
-[2,'腰に手を当てる姿勢の固定台','牛乳を飲む姿勢をがっちり固定。飲み終わっても外れない。'],
-[2,'湯船の波を静める装置','波を静めるために動く。動くので波が立つ。'],
-[2,'一番風呂をゆずる券','使うと一番風呂が二番風呂になる。誰も得をしない。'],
-[2,'番台さんに話しかける腹巻き','巻くと勇気が出る。ただし腹巻きの話しかできなくなる。'],
-[2,'カポーンの残響を測る定規','桶の音を長さで測る。単位は「カポ」。'],
-[2,'湯船専用VRゴーグル','湯船でかぶると、湯船に入っている映像が見える。'],
-[2,'一杯を二杯に見せるコップ','湯あがりの一杯が二杯に見える。飲める量は一杯のまま。'],
-[2,'ロッカーの鍵をなくす練習機','本番でなくさないよう、まず練習でなくす。'],
-[2,'肩までつかった回数の万歩計','一万回つかるとファンファーレが鳴る。たぶんのぼせている。'],
-[2,'「忘」だけ残るカレンダー','忘年会の年と会を消してくれる。何を忘れたかも忘れる。'],
-[2,'眠らない夜用の石まくら','硬度は石。庚申の夜にぴったり。ぜったいに眠れない。'],
-[2,'風呂敷に包める風呂','包めるサイズにした風呂。入れない。'],
-[2,'体を洗う順番ルーレット','洗う順番を決めてくれる。「左ひじ」から始まると、あとが難しい。'],
-[3,'銭湯を持ち歩く取っ手','建物に取りつける。持ち上がらない。'],
-[3,'お湯を水に戻す機械','最新技術で、沸かす前の状態を完全に再現する。'],
-[3,'この発明を説明する発明','「この発明は、この発明を説明します」と説明する。'],
-[3,'無駄を省く機械','あらゆる無駄を省く。最初に自分が省かれる。'],
-[3,'役に立たないことの保証書','万一役に立った場合は、新品と交換します。'],
-[3,'湯気でできた金メダル','授与の瞬間に消える。栄光は心の中に。'],
-[3,'全自動ガチャ回し機','あなたのかわりにガチャを回し、カプセルも自分で開ける。あなたは見ているだけ。'],
-[3,'来年の自分に湯加減を聞く電話','つながるのは一年後。「ちょうどいいよ」と言うらしい。'],
-[1,'逆さにしても出ないシャンプー','残り少ないので逆さに置く。置いても出ない。振っても出ない。'],
-[1,'砂の入っていない砂時計','肩までつかって数える用。砂がないので、いつまでも上がれない。'],
-[1,'鉄でできた浮き輪','とても丈夫。浮かない。'],
+[1,'ばんだいがたしゃっくりとめき','ばんだいにすわったきぶんになれるはこ。しゃっくりはとまらない。'],
+[1,'ぬるくならないふろおけ','おゆを入れなければ、いつまでもぬるくならない。からっぽせんよう。'],
+[1,'かたほうだけかわくドライヤー','右はんぶんだけカンペキにかわく。左はごじぶんでどうぞ。'],
+[1,'じどうでうらがえるバスタオル','ふこうとすると、ぬれているほうにうらがえる。'],
+[1,'ぎゅうにゅうびんのフタせんようきんこ','あんしょうばんごうは8けた。入るのはフタ1まい。'],
+[1,'ゆげカウンター','立ちのぼるゆげを1本ずつかぞえる。いまのきろくは「たくさん」。'],
+[1,'木でできたチョコふうげそくふだ','見た目はチョコ、ざいりょうは木。つまりげそくふだ。'],
+[1,'石けんが入らないあわだてネット','目がこまかすぎて石けんが入らない。あわは立たない。'],
+[1,'ふろあがりせんようどけい','ふろあがりにしかうごかない。いつあがったかはおしえてくれない。'],
+[1,'さかさふじメガネ','かけるとペンキえのふじ山がさかさに見える。ばんだいさんもさかさに見える。'],
+[1,'のれんくぐりれんしゅうき','いえでのれんをくぐるれんしゅうができる。ほんばんとのちがいはない。'],
+[1,'きもちが出るたいじゅうけい','たいじゅうのかわりに「まあまあ」「そこそこ」と出る。'],
+[1,'おうちようせいりけんマシン','じぶんのいえのイスにすわるのに、せいりけんがいるようになる。'],
+[1,'ぎゅうにゅうだけぬくストロー','コーヒーぎゅうにゅうからぎゅうにゅうだけをすいだす。できた人はいない。'],
+[1,'わすれものがふえるロッカー','あけるたびに、しらないくつしたがかたほう入っている。'],
+[1,'カポーンせんようスピーカー','おけの音しかならせない。音はさいこう。'],
+[1,'はいくでしらせるゆおんけい','ゆかげんを五・七・五でおしえてくれる。きごのせいでおんどがわからない。'],
+[1,'せなかにとどかないまごの手','あと3センチたりないつくり。'],
+[1,'せんぷうきのまえで「あー」だいこうき','あなたのかわりに「あー」といってくれる。せんぷうきはべつうり。'],
+[1,'見るだけにゅうよくざい','ふくろをあけずにながめるタイプ。ききめは「気のせい」。'],
+[1,'くもったままのかがみ','さいしょからくもっているので、くもるしんぱいがない。'],
+[1,'かざりのゆぶねのせん','ぬいてもなにもおきない。あんしん。'],
+[1,'「いいゆだな」げた','1ぽごとに「いいゆだな」という。100ぽで100かい。とめかたはない。'],
+[1,'かみのけをかぞえるクシ','とかすたびにほんすうをよみあげる。とちゅうでかならずかぞえまちがえる。'],
+[1,'水ぶろのゆうきちょきんばこ','水ぶろに入るゆうきをためておける。ひきだしはできない。'],
+[1,'あたまのタオルかくどけい','あたまにのせたタオルのかくどをはかる。こたえは「だいたい」。'],
+[1,'じぶんのばんだいキット','ばんだいは入っていない。ざぶとんだけ入っている。'],
+[1,'じどううちわ（しゅどう）','じぶんであおぐと、じどうでかぜがくる。'],
+[1,'かたみみだけのしずくみみせん','しずくの音がはんぶんになる。のこりの耳でよくきこえる。'],
+[1,'赤と青をいれかえるシール','じゃぐちの赤と青をいれかえる。はったことはじぶんがわすれる。'],
+[1,'石けんばこのはこ','石けんばこをしまうためのはこ。それをしまうはこはべつうり。'],
+[1,'ふろおけヘルメット','かぶるとこえがよくひびく。まもってはくれない。'],
+[1,'のぼせよほう','あしたののぼせかくりつをはっぴょうする。まいにち「ところによりのぼせ」。'],
+[1,'ゆけむりほぞんビン','ゆげをもちかえれる。いえであけると、ただのからっぽのビン。'],
+[1,'せんとうようのおしてもなにもおきないボタン','せんとうでおしても、なにもおきない。いえでおしてもおなじ。'],
+[1,'だついかごうらないき','かごのなかみをうらなう。「ふくが入っています」とかならずあてる。'],
+[2,'ぜんじどう・せなかながさないき','せなかのうしろまできて、なにもせずにかえっていく。'],
+[2,'ふじ山をすこし右によせるリモコン','ボタンをおすと、ペンキえのふじ山がきもちだけ右による。'],
+[2,'AIのぼせはんていき','かおを見せると「のぼせています」とはんていする。ふろに入るまえでもはんていする。'],
+[2,'こしに手をあてるポーズのこていだい','ぎゅうにゅうをのむポーズをがっちりこてい。のみおわってもはずれない。'],
+[2,'ゆぶねのなみをしずめるそうち','なみをしずめるためにうごく。うごくのでなみが立つ。'],
+[2,'いちばんぶろをゆずるけん','つかうといちばんぶろがにばんぶろになる。だれもとくをしない。'],
+[2,'ばんだいさんにはなしかけるはらまき','まくとゆうきが出る。ただしはらまきのはなししかできなくなる。'],
+[2,'カポーンのひびきをはかるじょうぎ','おけの音をながさではかる。たんいは「カポ」。'],
+[2,'ゆぶねせんようVRゴーグル','ゆぶねでかぶると、ゆぶねに入っているえいぞうが見える。'],
+[2,'1ぱいを2はいに見せるコップ','ふろあがりの1ぱいが2はいに見える。のめるりょうは1ぱいのまま。'],
+[2,'ロッカーのかぎをなくすれんしゅうき','ほんばんでなくさないよう、まずれんしゅうでなくす。'],
+[2,'かたまでつかったかいすうのまんぽけい','1まんかいつかるとファンファーレがなる。たぶんのぼせている。'],
+[2,'「ぼう」だけのこるカレンダー','ぼうねんかいの「ねん」と「かい」をけしてくれる。なにをわすれたかもわすれる。'],
+[2,'ねむらないよるようの石まくら','かたさは石。こうしんのよるにぴったり。ぜったいにねむれない。'],
+[2,'ふろしきにつつめるふろ','つつめる大きさにしたふろ。入れない。'],
+[2,'からだをあらうじゅんばんルーレット','あらうじゅんばんをきめてくれる。「左ひじ」からはじまると、あとがむずかしい。'],
+[3,'せんとうをもちあるくとって','たてものにとりつける。もちあがらない。'],
+[3,'おゆを水にもどすきかい','さいしんのぎじゅつで、わかすまえの水にもどす。'],
+[3,'このはつめいをせつめいするはつめい','「このはつめいは、このはつめいをせつめいします」とせつめいする。'],
+[3,'むだをはぶくきかい','あらゆるむだをはぶく。さいしょにじぶんがはぶかれる。'],
+[3,'やくに立たないことのほしょうしょ','もしやくに立ったら、あたらしいものととりかえます。'],
+[3,'ゆげでできた金メダル','もらったとたんにきえる。えいこうはこころの中に。'],
+[3,'ぜんじどうガチャまわしき','あなたのかわりにガチャをまわし、カプセルもじぶんであける。あなたは見ているだけ。'],
+[3,'らいねんのじぶんにゆかげんをきくでんわ','つながるのは1ねんご。「ちょうどいいよ」というらしい。'],
+[1,'さかさにしても出ないシャンプー','のこりすくないのでさかさにおく。おいても出ない。ふっても出ない。'],
+[1,'すなの入っていないすなどけい','かたまでつかってかぞえるよう。すながないので、いつまでもあがれない。'],
+[1,'てつでできたうきわ','とてもじょうぶ。うかない。'],
 [1,'アヒルのおもちゃのおもちゃ','アヒルのおもちゃにそっくりな、アヒルのおもちゃ。'],
-[1,'富士山のない方を指す方位磁石','つねに富士山のない方角を指す。たいていの方角が当てはまる。'],
-[1,'鳴らない呼び鈴','押すと、自分の心の中でだけ鳴る。番台さんは来ない。'],
-[1,'王冠でできた王冠','瓶のフタを集めて作った冠。かぶると栓抜きを向けられる。'],
-[1,'番号を教えない下駄箱','しまった場所をおぼえてくれる。聞いても教えてくれない。'],
-[1,'湯船の底を見る潜望鏡','底をじっくり観察できる。底には底しかない。'],
-[1,'「ぬるい」としか言わない温泉たまご','何度の湯でゆでても「ぬるい」と言う。'],
-[1,'水滴メトロノーム','蛇口のしずくでテンポを刻む。テンポは蛇口しだい。'],
-[1,'泡だけ届く泡','泡だけが届く。石けんは別売り。何も洗えない。'],
-[1,'コーヒー牛乳を冷ますストーブ','冷ますつもりでのせる。あたたまる。'],
-[1,'常温アイロン','熱くならないので安全。しわはのびない。'],
-[1,'煙突そうじ用の短いブラシ','煙突は23メートル、ブラシは30センチ。'],
-[1,'自宅用タオル返却ポスト','自分のタオルを自分に返せる。'],
-[1,'一人用の行列ロープ','並ぶ気分が味わえる。並んでいるのは自分だけ。'],
-[1,'片方だけ無音のスリッパ','右足は無音。そのぶん左足がよく響く。'],
-[1,'タオル掛け掛け','タオル掛けを掛けるための掛け。タオルは掛からない。'],
-[1,'弱の弱マッサージチェア','「弱」よりさらに弱い。叩いているかどうか、機械にもわからない。'],
-[1,'石けんのかけらを足す石けん','小さくなった石けんをくっつける台。台のほうが先になくなる。'],
-[1,'靴下をのばして返す機械','丸めた靴下を入れると、のばして返してくれる。たたんではくれない。'],
-[1,'風呂のフタのフタ','風呂のフタが冷めないようにするフタ。お湯は冷める。'],
-[1,'腰に手を当てる角度の指導ポスター','牛乳を飲むときの正しい角度がわかる。正解は「人による」。'],
-[2,'湯船で鳴る目覚まし時計','湯船に入った瞬間に鳴る。いちばん目が覚めているときに鳴る。'],
-[2,'ペンキ絵の富士山用登山靴','壁の富士山に登るための靴。壁なので登れない。'],
-[2,'自分を応援する小旗','入浴中の自分を応援できる。両手がふさがるので洗えない。'],
-[2,'背中を流す人を探す望遠鏡','流してくれそうな人を遠くから探す。見つかっても、遠い。'],
-[2,'何も書いていない付箋','忘れたいことを書かずに貼る。安心して忘れられる。'],
-[2,'年を越さないカウントダウン時計','3、2、1で止まる。年は勝手に越す。'],
-[2,'一回だけつける除夜の鐘','つけるのは一回。残りの百七回は気持ちで。'],
-[2,'全部「まだ」のサイコロ','湯船から出るタイミングを決める。どの目も「まだ」。'],
-[2,'透明なのれん','くぐった実感がない。営業中かどうかもわからない。'],
-[2,'ふつうに便利な牛乳自販機','お金を入れると牛乳が出る。無駄がないので失格。'],
-[2,'脱衣所の天気図','脱衣所は晴れ、浴室は霧。毎日同じ予報が出る。'],
-[3,'銭湯に浮かべる銭湯','湯船に浮かべる小さな銭湯。その中にも湯船がある。'],
-[3,'実物大の富士山','ペンキ絵ではない、本物の大きさ。カプセルには入らなかった。'],
-[3,'何もしないAI','「考え中です」と表示しつづける。電気は使う。'],
-[3,'湯気で書いた設計図','この発明の設計図。もう消えた。'],
-[3,'カプセル入りの空気','中身は空気。会場の空気と同じもの。']
+[1,'ふじ山のないほうをさすほういじしゃく','いつもふじ山のないほうをさす。たいていのほうがくがあてはまる。'],
+[1,'ならないよびりん','おすと、じぶんのこころの中でだけなる。ばんだいさんはこない。'],
+[1,'おうかんでできたおうかん','ビンのフタをあつめてつくったかんむり。かぶるとせんぬきをむけられる。'],
+[1,'ばんごうをおしえないげたばこ','しまったばしょをおぼえてくれる。きいてもおしえてくれない。'],
+[1,'ゆぶねのそこを見るせんぼうきょう','そこをじっくりかんさつできる。そこにはそこしかない。'],
+[1,'「ぬるい」としかいわないおんせんたまご','なんどのゆでゆでても「ぬるい」という。'],
+[1,'すいてきメトロノーム','じゃぐちのしずくでテンポをきざむ。テンポはじゃぐちしだい。'],
+[1,'あわだけとどくあわ','あわだけがとどく。石けんはべつうり。なにもあらえない。'],
+[1,'コーヒーぎゅうにゅうをひやすストーブ','ひやすつもりでのせる。あたたまる。'],
+[1,'じょうおんアイロン','あつくならないのであんぜん。しわはのびない。'],
+[1,'えんとつそうじようのみじかいブラシ','えんとつは23メートル、ブラシは30センチ。'],
+[1,'おうちようタオルへんきゃくポスト','じぶんのタオルをじぶんにかえせる。'],
+[1,'ひとりようのぎょうれつロープ','ならぶきぶんがあじわえる。ならんでいるのはじぶんだけ。'],
+[1,'かたほうだけ音のしないスリッパ','右足は音がしない。そのぶん左足がよくひびく。'],
+[1,'タオルかけかけ','タオルかけをかけるためのかけ。タオルはかからない。'],
+[1,'じゃくのじゃくマッサージチェア','「じゃく」よりさらによわい。たたいているかどうか、きかいにもわからない。'],
+[1,'石けんのかけらをたす石けん','小さくなった石けんをくっつけるだい。だいのほうがさきになくなる。'],
+[1,'くつしたをのばしてかえすきかい','まるめたくつしたを入れると、のばしてかえしてくれる。たたんではくれない。'],
+[1,'ふろのフタのフタ','ふろのフタがさめないようにするフタ。おゆはさめる。'],
+[1,'こしに手をあてるかくどのポスター','ぎゅうにゅうをのむときの正しいかくどがわかる。せいかいは「人による」。'],
+[2,'ゆぶねでなるめざましどけい','ゆぶねに入ったしゅんかんになる。いちばん目がさめているときになる。'],
+[2,'ペンキえのふじ山ようとざんぐつ','かべのふじ山にのぼるためのくつ。かべなのでのぼれない。'],
+[2,'じぶんをおうえんするこばた','ふろに入っているじぶんをおうえんできる。りょうてがふさがるのであらえない。'],
+[2,'せなかをながす人をさがすぼうえんきょう','ながしてくれそうな人をとおくからさがす。見つかっても、とおい。'],
+[2,'なにもかいていないふせん','わすれたいことをかかずにはる。あんしんしてわすれられる。'],
+[2,'年をこさないカウントダウンどけい','3、2、1でとまる。年はかってにこす。'],
+[2,'1かいだけつけるじょやのかね','つけるのは1かい。のこりの107かいはきもちで。'],
+[2,'ぜんぶ「まだ」のサイコロ','ゆぶねから出るタイミングをきめる。どの目も「まだ」。'],
+[2,'とうめいなのれん','くぐったかんじがしない。やっているかどうかもわからない。'],
+[2,'ふつうにべんりなぎゅうにゅうじはんき','お金を入れるとぎゅうにゅうが出る。むだがないのでしっかく。'],
+[2,'だついじょのてんきず','だついじょははれ、ふろばはきり。まいにちおなじよほうが出る。'],
+[3,'せんとうにうかべるせんとう','ゆぶねにうかべる小さなせんとう。その中にもゆぶねがある。'],
+[3,'ほんものの大きさのふじ山','ペンキえではない、ほんものの大きさ。カプセルには入らなかった。'],
+[3,'なにもしないAI','「かんがえ中です」とひょうじしつづける。でんきはつかう。'],
+[3,'ゆげでかいたせっけいず','このはつめいのせっけいず。もうきえた。'],
+[3,'カプセル入りの空気','なかみは空気。かいじょうの空気とおなじもの。']
 ];
 /*INV_END*/
-const TIER_NAME=['','ふつうに無駄','かなり無駄','究極の無駄'];
+const TIER_NAME=['','ふつうにむだ','かなりむだ','さいこうにむだ'];
 const TIER_STAR=['','★☆☆','★★☆','★★★'];
 
 // ---------- small helpers ----------
@@ -329,12 +341,12 @@ function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 
 // ---------- sound (all synthesized) ----------
-let ac=null, master=null, noiseBuf=null, muted=false, lastTok=0;
+let ac=null, master=null, noiseBuf=null, muted=false, lastTok=0, demo=false;
 function ensureAudio(){
   try{
     if(!ac){
       const AC=window.AudioContext||window.webkitAudioContext; if(!AC) return;
-      ac=new AC(); master=ac.createGain(); master.gain.value=muted?0:0.9; master.connect(ac.destination);
+      ac=new AC(); master=ac.createGain(); master.gain.value=muted?0:(demo?0.3:0.9); master.connect(ac.destination);
       noiseBuf=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);
       const d=noiseBuf.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1;
     }
@@ -457,31 +469,31 @@ const texBrush=makeTex(256,256,(g,w,h)=>{
 },{repeat:[1,1]});
 const texSignA=makeTex(256,1004,(g,w,h)=>{
   g.fillStyle='#1f3158'; g.fillRect(0,0,w,h); g.strokeStyle='#f3ead0'; g.lineWidth=8; g.strokeRect(14,14,w-28,h-28);
-  g.fillStyle='#f3ead0'; g.textAlign='center'; g.textBaseline='middle'; g.font=DW()+' 96px '+DF; vtext(g,'無駄発明あります',w/2,118,110);
+  g.fillStyle='#f3ead0'; g.textAlign='center'; g.textBaseline='middle'; g.font=DW()+' 80px '+DF; vtext(g,'むだはつめいあります',w/2,100,90);
   [[w/2,40],[w/2,h-40]].forEach(p=>{ g.fillStyle='#6d6a62'; g.beginPath(); g.arc(p[0],p[1],8,0,7); g.fill(); }); rust(g,w,h,5,14);
 },{font:true});
 const texSignB=makeTex(256,256,(g,w)=>{
   const c=w/2; g.fillStyle='#c4321f'; g.fillRect(0,0,w,w); g.strokeStyle='#f3ead0'; g.lineWidth=10; g.beginPath(); g.arc(c,c,c-18,0,Math.PI*2); g.stroke();
-  g.fillStyle='#f3ead0'; g.textAlign='center'; g.textBaseline='middle'; g.font=DW()+' 150px '+DF; g.fillText('湯',c,c+8); rust(g,w,w,9,8);
+  g.fillStyle='#f3ead0'; g.textAlign='center'; g.textBaseline='middle'; g.font=DW()+' 150px '+DF; g.fillText('ゆ',c,c+8); rust(g,w,w,9,8);
 },{font:true});
 const texSignC=makeTex(200,700,(g,w,h)=>{
   g.fillStyle='#deb23a'; g.fillRect(0,0,w,h); g.strokeStyle='#2a1c12'; g.lineWidth=8; g.strokeRect(12,12,w-24,h-24);
-  g.fillStyle='#2a1c12'; g.textAlign='center'; g.textBaseline='middle'; g.font=DW()+' 84px '+DF; vtext(g,'金は大当たり',w/2,104,98); rust(g,w,h,17,10);
+  g.fillStyle='#2a1c12'; g.textAlign='center'; g.textBaseline='middle'; g.font=DW()+' 84px '+DF; vtext(g,'金は大あたり',w/2,104,98); rust(g,w,h,17,10);
 },{font:true});
 const texDaishi=makeTex(1100,512,(g,w,h)=>{
   g.fillStyle='#efdfae'; g.fillRect(0,0,w,h);
   g.save(); g.translate(w*0.5,h*0.56); const n=24; for(let i=0;i<n;i++){ g.rotate(Math.PI*2/n); if(i%2) continue; g.beginPath(); g.moveTo(0,0); g.lineTo(w,-w*0.066); g.lineTo(w,w*0.066); g.closePath(); g.fillStyle='rgba(224,170,48,.55)'; g.fill(); } g.restore();
   g.fillStyle='rgba(190,70,40,.16)'; for(let y=0,k=0;y<h;y+=11,k++) for(let x=(k%2)*5.5;x<w;x+=11){ const d=Math.abs(y-h*0.5)/h; g.beginPath(); g.arc(x,y,0.6+d*4,0,7); g.fill(); }
   g.fillStyle='#c93a22'; g.fillRect(0,0,w,70); g.fillStyle='#1f3158'; g.fillRect(0,70,w,7);
-  g.fillStyle='#fbf1d2'; g.textBaseline='middle'; g.font=DW()+' 34px '+DF; g.textAlign='left'; g.fillText('AI魔法の湯 謹製',30,37); g.textAlign='right'; g.fillText('コイン式 自動発明販売機',w-30,37);
-  const title='無駄発明ガチャ'; g.textAlign='center'; g.lineJoin='round'; const s=fit(g,title,w-140,160), ty=226;
+  g.fillStyle='#fbf1d2'; g.textBaseline='middle'; g.font=DW()+' 34px '+DF; g.textAlign='left'; g.fillText('AIまほうのゆ とくせい',30,37); g.textAlign='right'; g.fillText('コインしき じどうはんばいき',w-30,37);
+  const title='むだはつめいガチャ'; g.textAlign='center'; g.lineJoin='round'; const s=fit(g,title,w-140,160), ty=226;
   g.lineWidth=s*0.2; g.strokeStyle='#1f3158'; g.strokeText(title,w/2+8,ty+10);
   g.lineWidth=s*0.13; g.strokeStyle='#fbf1d2'; g.strokeText(title,w/2,ty);
   g.fillStyle='#c93a22'; g.fillText(title,w/2,ty);
-  star(g,96,h-92,82,60,14); g.fillStyle='#c93a22'; g.fill(); g.fillStyle='#fbf1d2'; g.font=DW()+' 34px '+DF; g.fillText('大好評',96,h-89);
-  star(g,w-96,h-92,82,60,14); g.fillStyle='#1f3158'; g.fill(); g.fillStyle='#f0c63a'; g.font=DW()+' 27px '+DF; g.fillText('全100種',w-96,h-89);
-  const items=[['#2a63b8','ふつうに無駄'],['#dfe3e6','かなり無駄'],['#f2bd3d','究極の無駄']], ly=h-92, gap=34;
-  g.font=DW()+' 27px '+DF; g.textAlign='left';
+  star(g,96,h-92,82,60,14); g.fillStyle='#c93a22'; g.fill(); g.fillStyle='#fbf1d2'; g.font=DW()+' 30px '+DF; g.fillText('にんき！',96,h-89);
+  star(g,w-96,h-92,82,60,14); g.fillStyle='#1f3158'; g.fill(); g.fillStyle='#f0c63a'; g.font=DW()+' 20px '+DF; g.fillText('ぜんぶで',w-96,h-114); g.font=DW()+' 42px '+DF; g.fillText('100',w-96,h-80);
+  const items=[['#2a63b8','ふつうにむだ'],['#dfe3e6','かなりむだ'],['#f2bd3d','さいこうにむだ']], ly=h-92, gap=30;
+  g.font=DW()+' 24px '+DF; g.textAlign='left';
   const ws=items.map(it=>48+g.measureText(it[1]).width), total=ws.reduce((a,b)=>a+b,0)+gap*2; let x=(w-total)/2;
   g.fillStyle='#1f3158'; rr(g,x-26,ly-34,total+52,68,34); g.fill();
   items.forEach((it,i)=>{
@@ -506,27 +518,27 @@ const texDial=makeTex(512,512,(g,w)=>{
 const texHow=makeTex(440,600,(g,w,h)=>{
   g.fillStyle='#f3e7c3'; g.fillRect(0,0,w,h); g.fillStyle='#c93a22'; g.fillRect(0,0,w,112);
   g.fillStyle='#fff'; g.textAlign='center'; g.textBaseline='middle'; g.font=DW()+' 60px '+DF; g.fillText('あそびかた',w/2,60);
-  ['湯コインを入れる','ハンドルが回る','カプセルを開ける'].forEach((s,i)=>{
+  ['ゆコインを入れる','ハンドルがまわる','カプセルをあける'].forEach((s,i)=>{
     const y=196+i*118; g.fillStyle='#1f3158'; g.beginPath(); g.arc(58,y,36,0,Math.PI*2); g.fill();
     g.fillStyle='#fff'; g.textAlign='center'; g.font=DW()+' 44px '+DF; g.fillText(String(i+1),58,y+3);
     g.fillStyle='#2a1c12'; g.textAlign='left'; fit(g,s,w-130,40); g.fillText(s,108,y+2);
   });
-  g.fillStyle='#2a1c12'; g.textAlign='center'; g.font=DW()+' 26px '+DF; g.fillText('つり銭は出ません',w/2,h-52);
+  g.fillStyle='#2a1c12'; g.textAlign='center'; g.font=DW()+' 26px '+DF; g.fillText('おつりは出ません',w/2,h-52);
   g.strokeStyle='#2a1c12'; g.lineWidth=6; g.strokeRect(3,3,w-6,h-6); rust(g,w,h,31,7);
 },{font:true});
 const texPrice=makeTex(360,150,(g,w,h)=>{
   g.fillStyle='#deb23a'; g.fillRect(0,0,w,h); g.strokeStyle='#2a1c12'; g.lineWidth=8; g.strokeRect(4,4,w-8,h-8);
-  g.fillStyle='#2a1c12'; g.textAlign='center'; g.textBaseline='middle'; fit(g,'湯コイン 1枚',w-50,60); g.fillText('湯コイン 1枚',w/2,h/2+3);
+  g.fillStyle='#2a1c12'; g.textAlign='center'; g.textBaseline='middle'; fit(g,'ゆコイン 1まい',w-50,60); g.fillText('ゆコイン 1まい',w/2,h/2+3);
 },{font:true});
 const texPlate=makeTex(640,88,(g,w,h)=>{
   const gr=g.createLinearGradient(0,0,0,h); gr.addColorStop(0,'#e9ecee'); gr.addColorStop(0.5,'#b9bec2'); gr.addColorStop(1,'#d9dde0'); g.fillStyle=gr; g.fillRect(0,0,w,h);
-  g.fillStyle='#2a2826'; g.textAlign='center'; g.textBaseline='middle'; fit(g,'むだ式 自動発明販売機',w-60,44); g.fillText('むだ式 自動発明販売機',w/2,h/2+2);
+  g.fillStyle='#2a2826'; g.textAlign='center'; g.textBaseline='middle'; fit(g,'むだしき じどうはんばいき',w-60,44); g.fillText('むだしき じどうはんばいき',w/2,h/2+2);
 },{font:true});
 const texCoin=makeTex(256,256,(g,w)=>{
   const c=w/2, gr=g.createRadialGradient(c*0.8,c*0.7,10,c,c,c); gr.addColorStop(0,'#f6dc8a'); gr.addColorStop(0.7,'#d4a53a'); gr.addColorStop(1,'#a97c1e'); g.fillStyle=gr; g.fillRect(0,0,w,w);
   g.strokeStyle='rgba(90,60,0,.55)'; g.lineWidth=6; g.beginPath(); g.arc(c,c,c-16,0,Math.PI*2); g.stroke();
   g.textAlign='center'; g.textBaseline='middle'; g.font=DW()+' 136px '+DF;
-  g.fillStyle='rgba(255,246,200,.9)'; g.fillText('湯',c-2,c+4); g.fillStyle='rgba(70,45,0,.75)'; g.fillText('湯',c+3,c+10); g.fillStyle='#b98a26'; g.fillText('湯',c,c+7);
+  g.fillStyle='rgba(255,246,200,.9)'; g.fillText('ゆ',c-2,c+4); g.fillStyle='rgba(70,45,0,.75)'; g.fillText('ゆ',c+3,c+10); g.fillStyle='#b98a26'; g.fillText('ゆ',c,c+7);
 },{font:true});
 const texBurst=makeTex(512,512,(g,w)=>{
   const c=w/2; g.save(); g.translate(c,c); for(let i=0;i<18;i++){ g.rotate(Math.PI*2/18); g.beginPath(); g.moveTo(0,0); g.lineTo(c,-c*0.09); g.lineTo(c,c*0.09); g.closePath(); g.fillStyle='#fff'; g.fill(); } g.restore();
@@ -534,7 +546,7 @@ const texBurst=makeTex(512,512,(g,w)=>{
 });
 function refreshFonts(){ fontRedraw.forEach(f=>f()); }
 if(document.fonts&&document.fonts.load){
-  const sample='無駄発明ガチャ湯';
+  const sample='むだはつめいガチャゆ';
   const chk=()=>{ let ok=false; try{ ok=document.fonts.check('40px "Dela Gothic One"',sample); }catch(e){} if(ok&&!hasDela){ hasDela=true; refreshFonts(); } };
   document.fonts.load('40px "Dela Gothic One"',sample).then(chk).catch(()=>{});
   if(document.fonts.addEventListener) document.fonts.addEventListener('loadingdone',chk);
@@ -814,14 +826,14 @@ function bottle(k,C,x,y,z,s,liq,cap){
 function fuji(k,C,x,y,z,s,inv){ const r=inv?[Math.PI,0,0]:null, f=inv?-1:1; k.cone(0.3*s,0.36*s,C.blue,[x,y,z],r); k.cone(0.118*s,0.142*s,C.white,[x,y+0.112*s*f,z],r); }
 const MODELS=[
 /* 0 番台型しゃっくり止め機 */ (k,C)=>{ k.box(0.9,0.5,0.6,C.wood,[0,0.25,0]); k.box(1.0,0.06,0.7,C.woodD,[0,0.53,0]); k.box(0.9,0.5,0.05,C.wood,[0,0.8,-0.3]); k.box(1.0,0.06,0.2,C.woodD,[0,1.07,-0.25]);
-  k.label('番台',0.5,0.26,[0,0.27,0.305]); k.cyl(0.07,0.07,0.05,C.red,[0.28,0.585,0.12]); k.sph(0.13,C.purple,[-0.1,0.62,0],[1.4,0.4,1.2]); },
+  k.label('ばんだい',0.5,0.26,[0,0.27,0.305]); k.cyl(0.07,0.07,0.05,C.red,[0.28,0.585,0.12]); k.sph(0.13,C.purple,[-0.1,0.62,0],[1.4,0.4,1.2]); },
 /* 1 ぬるくならない風呂桶 */ (k,C)=>{ oke(k,C,0,0,0,1.6); k.label('からっぽ',0.5,0.16,[0,0.02,0.47]); },
 /* 2 片方だけ乾くドライヤー */ (k,C)=>{ k.cyl(0.2,0.2,0.5,C.red,[0,0.3,0],[0,0,HP]); k.sph(0.2,C.red,[-0.25,0.3,0]); k.cyl(0.14,0.2,0.2,C.dark,[0.35,0.3,0],[0,0,-HP]);
   k.box(0.14,0.42,0.16,C.red,[-0.08,-0.02,0],[0,0,-0.2]); k.box(0.02,0.14,0.28,M.steel,[0.46,0.23,0]); k.label('右だけ',0.36,0.13,[-0.02,0.3,0.205]); },
 /* 3 自動で裏返るバスタオル */ (k,C)=>{ k.rb(0.9,0.16,0.6,C.cream,[0,0,0]); k.box(0.92,0.165,0.08,C.blue,[0,0,0.15]); k.box(0.92,0.165,0.08,C.blue,[0,0,-0.15]);
   k.spin(k.tor(0.3,0.03,C.red,[0,0.32,0],[HP,0,0],Math.PI*1.5),'z',2.5); k.box(0.16,0.12,0.16,C.dark,[0,0.14,0]); k.label('うら',0.26,0.12,[0,0,0.305],null,{border:false,bg:'#f1e6c8'}); },
 /* 4 牛乳瓶のフタ専用金庫 */ (k,C)=>{ k.rb(0.9,0.9,0.7,C.dark,[0,0,0]); k.box(0.7,0.7,0.02,C.gray,[0,0,0.355]); k.cyl(0.14,0.14,0.06,M.steel,[-0.08,0.05,0.39],[HP,0,0]); k.box(0.02,0.1,0.02,C.red,[-0.08,0.1,0.425]); k.box(0.05,0.26,0.05,M.steel,[0.22,0.05,0.39]);
-  k.cyl(0.13,0.13,0.02,C.white,[0,0.47,0.05]); k.tor(0.1,0.012,C.red,[0,0.482,0.05],[HP,0,0]); k.label('フタ専用',0.44,0.11,[0,-0.24,0.368],null,{border:false,bg:'#f0bd1e'}); },
+  k.cyl(0.13,0.13,0.02,C.white,[0,0.47,0.05]); k.tor(0.1,0.012,C.red,[0,0.482,0.05],[HP,0,0]); k.label('フタせんよう',0.44,0.11,[0,-0.24,0.368],null,{border:false,bg:'#f0bd1e'}); },
 /* 5 湯気カウンター */ (k,C)=>{ k.rb(0.8,0.46,0.5,C.teal,[0,0,0]); k.label('たくさん',0.6,0.2,[0,0.02,0.255],null,{bg:'#1c2a1c',fg:'#7dff9a'}); k.cyl(0.05,0.05,0.06,C.red,[0.28,0.26,0.1]);
   k.steam(-0.22,0.28,0,1.2); k.steam(0,0.3,-0.05,1.4); k.steam(0.2,0.28,0.05,1.1); },
 /* 6 木でできたチョコ風下足札 */ (k,C)=>{ k.rb(0.6,1.0,0.1,C.brown,[0,0,0]); for(let i=0;i<2;i++) for(let j=0;j<3;j++) k.box(0.22,0.2,0.04,C.woodD,[-0.13+i*0.26,-0.33+j*0.26,0.06]);
@@ -831,7 +843,7 @@ const MODELS=[
 /* 8 風呂上がり専用時計 */ (k,C)=>{ k.cyl(0.5,0.5,0.1,C.red,[0,0,0],[HP,0,0]); k.cyl(0.43,0.43,0.02,C.white,[0,0,0.055],[HP,0,0]);
   for(let i=0;i<12;i++){ const a=i/12*Math.PI*2; k.box(0.02,0.07,0.01,C.dark,[Math.sin(a)*0.36,Math.cos(a)*0.36,0.07],[0,0,-a]); }
   k.box(0.035,0.24,0.012,C.dark,[0,0.1,0.075]); k.box(0.025,0.32,0.012,C.dark,[0.13,-0.094,0.078],[0,0,-2.2]); k.cyl(0.03,0.03,0.03,C.red,[0,0,0.08],[HP,0,0]);
-  k.steam(-0.15,0.5,0,1); k.steam(0.15,0.5,0,1.2); k.label('湯あがり専用',0.7,0.13,[0,-0.62,0.02]); },
+  k.steam(-0.15,0.5,0,1); k.steam(0.15,0.5,0,1.2); k.label('ゆあがりせんよう',0.7,0.13,[0,-0.62,0.02]); },
 /* 9 逆さ富士メガネ */ (k,C)=>{ for(const s of [-1,1]){ k.tor(0.24,0.035,C.dark,[s*0.3,0,0]); k.disc(0.22,TG,[s*0.3,0,0]); fuji(k,C,s*0.3,0,-0.02,0.55,true); k.box(0.03,0.03,0.6,C.dark,[s*0.55,0.04,-0.3]); }
   k.box(0.14,0.03,0.03,C.dark,[0,0.05,0]); },
 /* 10 のれんくぐり練習機 */ (k,C)=>{ k.cyl(0.03,0.03,1.0,C.woodD,[-0.55,0,0]); k.cyl(0.03,0.03,1.0,C.woodD,[0.55,0,0]); k.cyl(0.025,0.025,1.2,C.wood,[0,0.45,0],[0,0,HP]);
@@ -839,9 +851,9 @@ const MODELS=[
   for(let i=0;i<3;i++) k.sway(k.label('ゆ',0.33,0.45,[-0.35+i*0.35,0.21,0],null,{bg:'#20335c',fg:'#f3e7c3',border:false}),'x',0.12,2+i*0.4); },
 /* 11 気持ち表示の体重計 */ (k,C)=>{ k.rb(0.9,0.12,0.9,C.jade,[0,0,0]); k.cyl(0.24,0.24,0.03,C.white,[0,0.07,0.2]); k.label('まあまあ',0.38,0.13,[0,0.09,0.2],[-HP,0,0],{border:false,bg:'#f6f2e6'});
   for(const s of [-1,1]) k.sph(0.13,C.dark,[s*0.2,0.062,-0.18],[0.8,0.1,1.5]); k.g.rotation.x=1.0; },
-/* 12 自宅用・整理券発行機 */ (k,C)=>{ k.rb(0.7,0.9,0.5,C.orange,[0,0,0]); k.box(0.4,0.04,0.02,C.black,[0,-0.1,0.255]); k.label('1番',0.3,0.36,[0,-0.3,0.3],[0.25,0,0]);
-  k.label('整理券',0.5,0.16,[0,0.25,0.256],null,{bg:'#20335c',fg:'#f3e7c3'}); k.cyl(0.06,0.06,0.04,C.red,[0.2,0.05,0.26],[HP,0,0]); },
-/* 13 牛乳だけ抜くストロー */ (k,C)=>{ bottle(k,C,0,0,0,2.2,C.milk,false); k.cyl(0.025,0.025,1.0,C.red,[0.03,0.35,0],[0,0,-0.12]); k.cyl(0.025,0.025,0.3,C.red,[0.2,0.9,0],[0,0,-1.1]); k.label('牛乳だけ',0.44,0.13,[0,-0.1,0.3]); },
+/* 12 自宅用・整理券発行機 */ (k,C)=>{ k.rb(0.7,0.9,0.5,C.orange,[0,0,0]); k.box(0.4,0.04,0.02,C.black,[0,-0.1,0.255]); k.label('1ばん',0.3,0.36,[0,-0.3,0.3],[0.25,0,0]);
+  k.label('せいりけん',0.5,0.16,[0,0.25,0.256],null,{bg:'#20335c',fg:'#f3e7c3'}); k.cyl(0.06,0.06,0.04,C.red,[0.2,0.05,0.26],[HP,0,0]); },
+/* 13 牛乳だけ抜くストロー */ (k,C)=>{ bottle(k,C,0,0,0,2.2,C.milk,false); k.cyl(0.025,0.025,1.0,C.red,[0.03,0.35,0],[0,0,-0.12]); k.cyl(0.025,0.025,0.3,C.red,[0.2,0.9,0],[0,0,-1.1]); k.label('ミルクだけ',0.44,0.13,[0,-0.1,0.3]); },
 /* 14 忘れ物が増えるロッカー */ (k,C)=>{ k.rb(0.7,1.1,0.5,C.gray,[0,0,0]); k.box(0.6,1.0,0.03,C.jade,[0.12,0,0.3],[0,-0.5,0]); k.label('13',0.2,0.14,[0.14,0.3,0.33],[0,-0.5,0]);
   k.cyl(0.07,0.07,0.3,C.red,[-0.22,-0.2,0.3]); k.sph(0.075,C.red,[-0.22,-0.35,0.3]); k.rb(0.26,0.13,0.14,C.red,[-0.14,-0.39,0.32]); k.box(0.145,0.04,0.145,C.white,[-0.22,-0.06,0.3]); },
 /* 15 カポーン専用スピーカー */ (k,C)=>{ k.rb(0.8,0.9,0.5,C.wood,[0,0,0]); k.cyl(0.25,0.25,0.02,C.dark,[0,0,0.255],[HP,0,0]); k.cone(0.18,0.1,C.gray,[0,0,0.235],[-HP,0,0]); k.cyl(0.07,0.07,0.02,C.dark,[0,0.34,0.255],[HP,0,0]);
@@ -854,25 +866,25 @@ const MODELS=[
   k.tor(0.42,0.02,M.steel,[0,0.1,0.06]); k.tor(0.28,0.012,M.steel,[0,0.1,0.07]);
   const f=k.grp([0,0.1,0.05]); for(let i=0;i<3;i++){ const b=new T.Mesh(new T.SphereGeometry(0.2,16,10),toyMat(C.water)), a=i/3*Math.PI*2; b.scale.set(0.5,1,0.08); b.position.set(Math.sin(a)*0.2,Math.cos(a)*0.2,0); b.rotation.z=-a; f.add(b); } k.spin(f,'z',8);
   k.rb(0.3,0.24,0.2,C.orange,[0.5,-0.5,0.3]); k.label('あー',0.24,0.13,[0.5,-0.5,0.405],null,{border:false}); },
-/* 19 見るだけ入浴剤 */ (k,C)=>{ k.rb(0.7,0.95,0.08,C.green,[0,0,0]); k.box(0.7,0.08,0.085,C.white,[0,0.4,0]); k.label('入浴剤',0.5,0.2,[0,0.12,0.045]); k.label('あけるな',0.46,0.13,[0,-0.2,0.045],null,{bg:'#d9402b',fg:'#fff3d6'}); },
+/* 19 見るだけ入浴剤 */ (k,C)=>{ k.rb(0.7,0.95,0.08,C.green,[0,0,0]); k.box(0.7,0.08,0.085,C.white,[0,0.4,0]); k.label('にゅうよくざい',0.5,0.2,[0,0.12,0.045]); k.label('あけるな',0.46,0.13,[0,-0.2,0.045],null,{bg:'#d9402b',fg:'#fff3d6'}); },
 /* 20 曇ったままの鏡 */ (k,C)=>{ k.rb(0.8,1.0,0.06,C.woodD,[0,0.1,0]); const fm=new T.MeshStandardMaterial({color:0xdfe6e6,roughness:0.9,metalness:0.2}); k.own.push(fm); k.box(0.66,0.86,0.02,fm,[0,0.1,0.03]);
   k.box(0.5,0.06,0.3,C.woodD,[0,-0.43,0]); k.label('くもり中',0.4,0.12,[0,0.1,0.045],[0,0,0.12],{border:false,bg:'#dfe6e6',fg:'#8a9696'}); k.steam(-0.2,0.6,0.02,0.9); k.steam(0.2,0.6,0.02,1.1); },
 /* 21 かざりの湯船の栓 */ (k,C)=>{ k.cyl(0.36,0.28,0.22,C.black,[0,-0.2,0]); k.cyl(0.4,0.4,0.05,C.black,[0,-0.07,0]); k.tor(0.09,0.025,M.steel,[0,0.03,0]);
   for(let i=0;i<9;i++) k.sph(0.035,M.steel,[0.08+i*0.07,0.1+Math.sin(i*0.5)*0.08+i*0.04,Math.cos(i*0.5)*0.05]); k.label('かざり',0.34,0.13,[0,-0.2,0.37]); },
 /* 22 「いい湯だな」下駄 */ (k,C)=>{ k.rb(0.5,0.08,1.0,C.wood,[0,0.1,0]); k.box(0.46,0.2,0.1,C.wood,[0,-0.04,0.22]); k.box(0.46,0.2,0.1,C.wood,[0,-0.04,-0.22]);
   k.cyl(0.025,0.025,0.5,C.red,[-0.1,0.18,0.12],[HP*0.9,0,0.45]); k.cyl(0.025,0.025,0.5,C.red,[0.1,0.18,0.12],[HP*0.9,0,-0.45]); k.sph(0.04,C.red,[0,0.2,0.36]);
-  k.label('いい湯だな',0.7,0.16,[0.1,0.5,0],[-0.5,0.5,0.1],{bg:'#fff8e0'}); k.g.rotation.set(0.5,-0.5,0); },
+  k.label('いいゆだな',0.7,0.16,[0.1,0.5,0],[-0.5,0.5,0.1],{bg:'#fff8e0'}); k.g.rotation.set(0.5,-0.5,0); },
 /* 23 髪の毛を数えるクシ */ (k,C)=>{ k.rb(1.1,0.2,0.08,C.woodD,[0,0.25,0]); for(let i=0;i<14;i++) k.box(0.03,0.45,0.05,C.woodD,[-0.5+i*0.077,-0.05,0]); k.label('1,2,3…あれ?',0.8,0.14,[0,0.25,0.045],null,{bg:'#1c2a1c',fg:'#7dff9a',border:false}); },
 /* 24 水風呂の勇気貯金箱 */ (k,C)=>{ k.cyl(0.4,0.4,0.7,C.water,[0,0,0]); k.cyl(0.42,0.42,0.06,C.blue,[0,0.36,0]); k.cyl(0.42,0.42,0.06,C.blue,[0,-0.36,0]); k.box(0.26,0.02,0.05,C.black,[0,0.395,0]);
-  k.cyl(0.12,0.12,0.025,M.brass,[0.05,0.52,0],[HP,0.3,0]); k.label('勇気',0.36,0.2,[0,0,0.405]); },
+  k.cyl(0.12,0.12,0.025,M.brass,[0.05,0.52,0],[HP,0.3,0]); k.label('ゆうき',0.36,0.2,[0,0,0.405]); },
 /* 25 頭のタオル角度計 */ (k,C)=>{ k.hdisc(0.6,C.yellow,[0,-0.3,0]); k.box(1.24,0.06,0.04,C.woodD,[0,-0.3,0]); for(let i=1;i<6;i++){ const a=i/6*Math.PI; k.box(0.02,0.1,0.01,C.dark,[Math.cos(a)*0.52,-0.3+Math.sin(a)*0.52,0.01],[0,0,a-HP]); }
   k.box(0.03,0.5,0.02,C.red,[0.12,-0.08,0.02],[0,0,-0.5]); k.rb(0.5,0.12,0.3,C.white,[0.1,0.44,0],[0,0,-0.25]); k.box(0.52,0.125,0.06,C.blue,[0.1,0.44,0.08],[0,0,-0.25]); k.label('だいたい',0.46,0.13,[0,-0.45,0.03]); },
 /* 26 自分の番台キット */ (k,C)=>{ k.rb(0.9,0.2,0.9,C.purple,[0,0,0]); k.sph(0.06,C.yellow,[0,0.11,0]); for(const a of [[-1,-1],[1,-1],[-1,1],[1,1]]) k.sph(0.05,C.yellow,[a[0]*0.43,0,a[1]*0.43]);
-  k.label('座布団のみ',0.6,0.14,[0.05,0.2,-0.3],[-0.6,0,0.08]); k.g.rotation.x=0.6; },
-/* 27 自動うちわ（手動） */ (k,C)=>{ k.cyl(0.5,0.5,0.02,C.cream,[0,0.25,0],[HP,0,0]); k.cyl(0.03,0.035,0.6,C.wood,[0,-0.5,0]); k.label('自動',0.5,0.3,[0,0.32,0.012],null,{border:false,bg:'#f1e6c8',fg:'#d9402b'}); k.label('手動',0.24,0.12,[0,0,0.012],null,{border:false,bg:'#f1e6c8'});
+  k.label('ざぶとんのみ',0.6,0.14,[0.05,0.2,-0.3],[-0.6,0,0.08]); k.g.rotation.x=0.6; },
+/* 27 自動うちわ（手動） */ (k,C)=>{ k.cyl(0.5,0.5,0.02,C.cream,[0,0.25,0],[HP,0,0]); k.cyl(0.03,0.035,0.6,C.wood,[0,-0.5,0]); k.label('じどう',0.5,0.3,[0,0.32,0.012],null,{border:false,bg:'#f1e6c8',fg:'#d9402b'}); k.label('しゅどう',0.24,0.12,[0,0,0.012],null,{border:false,bg:'#f1e6c8'});
   k.sway(k.g,'z',0.25,6); },
 /* 28 片耳だけのしずく耳栓 */ (k,C)=>{ k.rb(0.9,0.2,0.5,C.cream,[0,-0.2,0]); k.cyl(0.13,0.13,0.05,C.dark,[-0.22,-0.09,0]); k.cyl(0.13,0.13,0.05,C.dark,[0.22,-0.09,0]);
-  k.cyl(0.07,0.11,0.2,C.orange,[-0.22,0.05,0]); k.sph(0.07,C.orange,[-0.22,0.15,0]); k.label('片耳用',0.36,0.12,[0,-0.2,0.255]); k.sph(0.09,C.water,[0.35,0.42,0]); k.cone(0.075,0.16,C.water,[0.35,0.53,0]); },
+  k.cyl(0.07,0.11,0.2,C.orange,[-0.22,0.05,0]); k.sph(0.07,C.orange,[-0.22,0.15,0]); k.label('かたみみよう',0.36,0.12,[0,-0.2,0.255]); k.sph(0.09,C.water,[0.35,0.42,0]); k.cone(0.075,0.16,C.water,[0.35,0.53,0]); },
 /* 29 赤と青を入れ替えるシール */ (k,C)=>{ k.cyl(0.07,0.07,0.5,M.chrome,[0,0.05,0],[0,0,HP]); k.cyl(0.06,0.06,0.3,M.chrome,[0,0,0.15],[HP,0,0]); k.cyl(0.05,0.05,0.14,M.chrome,[0,-0.07,0.3]);
   k.cyl(0.17,0.17,0.07,C.red,[-0.34,0.05,0],[0,0,HP]); k.cyl(0.17,0.17,0.07,C.blue,[0.34,0.05,0],[0,0,HP]);
   k.label('青',0.22,0.22,[-0.34,0.42,0],null,{bg:'#d9402b',fg:'#fff3d6',border:false}); k.label('赤',0.22,0.22,[0.34,0.42,0],null,{bg:'#2a63b8',fg:'#fff3d6',border:false}); k.rb(0.9,0.06,0.5,C.white,[0,-0.2,0.05]); },
@@ -883,44 +895,44 @@ const MODELS=[
   oke(k,C,0,0.27,0,1.55,C.yellow,true); k.tor(0.43,0.015,C.dark,[0,-0.1,0]); },
 /* 32 のぼせ予報 */ (k,C)=>{ k.rb(1.0,0.8,0.5,C.wood,[0,0,0]); k.label('ところにより|のぼせ',0.74,0.5,[0,0.02,0.255],null,{bg:'#2a63b8',fg:'#fff3d6'}); k.cyl(0.05,0.05,0.04,C.dark,[0.36,-0.33,0.26],[HP,0,0]);
   k.cyl(0.015,0.015,0.4,M.steel,[-0.2,0.58,0],[0,0,0.4]); k.cyl(0.015,0.015,0.4,M.steel,[0.2,0.58,0],[0,0,-0.4]); k.box(0.1,0.3,0.4,C.woodD,[-0.35,-0.5,0]); k.box(0.1,0.3,0.4,C.woodD,[0.35,-0.5,0]); },
-/* 33 湯けむり保存ビン */ (k,C)=>{ k.cyl(0.36,0.36,0.8,TG,[0,0,0]); k.cyl(0.2,0.36,0.14,TG,[0,0.47,0]); k.cyl(0.19,0.17,0.16,C.wood,[0,0.6,0]); k.steam(-0.1,-0.3,0,1.6); k.steam(0.1,-0.25,0.05,1.3); k.label('湯気',0.3,0.2,[0,-0.05,0.37]); },
+/* 33 湯けむり保存ビン */ (k,C)=>{ k.cyl(0.36,0.36,0.8,TG,[0,0,0]); k.cyl(0.2,0.36,0.14,TG,[0,0.47,0]); k.cyl(0.19,0.17,0.16,C.wood,[0,0.6,0]); k.steam(-0.1,-0.3,0,1.6); k.steam(0.1,-0.25,0.05,1.3); k.label('ゆげ',0.3,0.2,[0,-0.05,0.37]); },
 /* 34 押しても何も起きないボタン */ (k,C)=>{ k.rb(0.9,0.3,0.9,C.gray,[0,-0.2,0]); k.cyl(0.32,0.34,0.08,C.dark,[0,-0.02,0]); const b=k.cyl(0.26,0.28,0.16,C.red,[0,0.1,0]); k.ticks.push(t=>{ b.position.y=0.1-Math.max(0,Math.sin(t*3))*0.06; });
-  k.label('押す',0.3,0.16,[0,-0.2,0.455]); k.g.rotation.x=0.45; },
+  k.label('おす',0.3,0.16,[0,-0.2,0.455]); k.g.rotation.x=0.45; },
 /* 35 脱衣かご占い機 */ (k,C)=>{ k.cyl(0.5,0.42,0.4,C.wood,[0,-0.3,0],null,true); k.cyl(0.42,0.42,0.02,C.wood,[0,-0.49,0]); k.tor(0.5,0.03,C.woodD,[0,-0.1,0],[HP,0,0]); k.tor(0.45,0.02,C.woodD,[0,-0.3,0],[HP,0,0]);
   k.rb(0.6,0.16,0.5,C.blue,[0,-0.3,0]); const cm=new T.MeshPhysicalMaterial({color:0xb48cff,transparent:true,opacity:0.6,roughness:0.05,emissive:0x40207a,depthWrite:false}); k.own.push(cm); k.sph(0.26,cm,[0,0.16,0]).renderOrder=61; k.cyl(0.14,0.18,0.08,C.dark,[0,-0.14,0]);
-  k.label('服です',0.36,0.14,[0.3,0.52,0],[0,0,0.1]); },
+  k.label('ふくです',0.36,0.14,[0.3,0.52,0],[0,0,0.1]); },
 /* 36 全自動・背中流さない機 */ (k,C)=>{ k.rb(0.7,0.3,0.5,C.teal,[0,-0.4,0]); for(const s of [-1,1]) for(const z of [-1,1]) k.cyl(0.1,0.1,0.06,C.black,[s*0.37,-0.52,z*0.17],[0,0,HP]);
   k.cyl(0.05,0.05,0.5,M.steel,[0,0,0]); k.sph(0.08,C.red,[0,0.27,0]); k.cyl(0.04,0.04,0.5,M.steel,[0.22,0.33,0],[0,0,-1.2]); k.rb(0.26,0.18,0.3,C.yellow,[0.52,0.42,0]);
-  k.sph(0.06,C.white,[-0.12,-0.31,0.25]); k.sph(0.06,C.white,[0.12,-0.31,0.25]); k.sph(0.028,C.black,[-0.12,-0.31,0.3]); k.sph(0.028,C.black,[0.12,-0.31,0.3]); k.label('流さない',0.44,0.11,[0,-0.47,0.256]); },
+  k.sph(0.06,C.white,[-0.12,-0.31,0.25]); k.sph(0.06,C.white,[0.12,-0.31,0.25]); k.sph(0.028,C.black,[-0.12,-0.31,0.3]); k.sph(0.028,C.black,[0.12,-0.31,0.3]); k.label('ながさない',0.44,0.11,[0,-0.47,0.256]); },
 /* 37 富士山を少し右に寄せるリモコン */ (k,C)=>{ k.rb(0.4,0.9,0.12,C.dark,[-0.4,0,0]); k.cyl(0.11,0.11,0.04,C.red,[-0.4,0.25,0.07],[HP,0,0]); k.label('右へ',0.24,0.12,[-0.4,0.02,0.065],null,{bg:'#f0bd1e',border:false});
   for(let i=0;i<4;i++) k.cyl(0.04,0.04,0.03,C.gray,[-0.46+(i%2)*0.12,-0.18-Math.floor(i/2)*0.12,0.07],[HP,0,0]); fuji(k,C,0.36,-0.1,0,1.5); k.box(0.8,0.04,0.5,C.green,[0.36,-0.39,0]); },
 /* 38 AIのぼせ判定機 */ (k,C)=>{ k.rb(0.9,0.6,0.4,C.cream,[0,0.2,0]); k.label('のぼせ',0.5,0.26,[-0.12,0.2,0.205],null,{bg:'#3a0d0d',fg:'#ff6a4a'}); k.cyl(0.09,0.09,0.08,C.dark,[0.32,0.32,0.22],[HP,0,0]); k.cyl(0.05,0.05,0.09,TG,[0.32,0.32,0.23],[HP,0,0]);
   k.cyl(0.04,0.04,0.3,M.steel,[0,-0.25,0]); k.cyl(0.3,0.34,0.06,C.dark,[0,-0.42,0]); k.cyl(0.01,0.01,0.3,M.steel,[-0.3,0.65,0]); k.sph(0.05,C.red,[-0.3,0.82,0]); k.label('AI',0.18,0.11,[0.32,0.1,0.205],null,{border:false}); },
 /* 39 腰に手を当てる姿勢の固定台 */ (k,C)=>{ k.cyl(0.4,0.44,0.06,C.dark,[0,-0.65,0]); k.cyl(0.04,0.04,1.2,M.steel,[-0.25,-0.05,0]); k.box(0.5,0.05,0.05,M.steel,[0,0.5,0]); k.tor(0.14,0.03,M.steel,[0.25,0.38,0],[HP,0,0]);
-  bottle(k,C,0.25,0.2,0,1.0,C.white); k.box(0.34,0.05,0.05,M.steel,[-0.08,-0.15,0]); k.tor(0.17,0.035,C.red,[0.1,-0.15,0],[HP,0,0],Math.PI*1.5); k.label('固定',0.26,0.13,[-0.25,-0.5,0.06]); },
+  bottle(k,C,0.25,0.2,0,1.0,C.white); k.box(0.34,0.05,0.05,M.steel,[-0.08,-0.15,0]); k.tor(0.17,0.035,C.red,[0.1,-0.15,0],[HP,0,0],Math.PI*1.5); k.label('こてい',0.26,0.13,[-0.25,-0.5,0.06]); },
 /* 40 湯船の波を静める装置 */ (k,C)=>{ k.rb(1.2,0.4,0.8,C.cream,[0,-0.2,0]); k.box(1.05,0.04,0.65,C.water,[0,0,0]); const r1=k.tor(0.2,0.012,C.white,[-0.2,0.025,0],[HP,0,0]), r2=k.tor(0.32,0.012,C.white,[-0.2,0.025,0],[HP,0,0]);
   k.ticks.push(t=>{ const s=1+((t*0.6)%1)*0.5; r1.scale.set(s,s,1); r2.scale.set(s,s,1); });
-  k.rb(0.26,0.3,0.26,C.orange,[0.35,0.2,0]); k.sway(k.box(0.3,0.03,0.2,C.dark,[0.2,0.05,0]),'z',0.3,6); k.label('静',0.16,0.16,[0.35,0.2,0.135],null,{border:false}); k.g.rotation.x=0.35; },
-/* 41 一番風呂をゆずる券 */ (k,C)=>{ k.label('一番風呂|ゆずり券',1.1,0.55,[0,0,0],[0,0,0.08],{bg:'#f6e3a0',fg:'#d9402b'}); k.box(1.14,0.59,0.01,C.red,[0,0,-0.012],[0,0,0.08]); k.cyl(0.1,0.1,0.012,C.red,[0.42,-0.16,0.008],[HP,0,0]); },
-/* 42 番台さんに話しかける腹巻き */ (k,C)=>{ k.cyl(0.5,0.5,0.6,C.pink,[0,0,0],null,true); for(let i=-2;i<=2;i++) k.tor(0.505,0.012,C.red,[0,i*0.12,0],[HP,0,0]); k.label('勇気',0.36,0.2,[0,0,0.52],null,{bg:'#fff8e0'}); },
+  k.rb(0.26,0.3,0.26,C.orange,[0.35,0.2,0]); k.sway(k.box(0.3,0.03,0.2,C.dark,[0.2,0.05,0]),'z',0.3,6); k.label('しー',0.16,0.16,[0.35,0.2,0.135],null,{border:false}); k.g.rotation.x=0.35; },
+/* 41 一番風呂をゆずる券 */ (k,C)=>{ k.label('いちばんぶろ|ゆずりけん',1.1,0.55,[0,0,0],[0,0,0.08],{bg:'#f6e3a0',fg:'#d9402b'}); k.box(1.14,0.59,0.01,C.red,[0,0,-0.012],[0,0,0.08]); k.cyl(0.1,0.1,0.012,C.red,[0.42,-0.16,0.008],[HP,0,0]); },
+/* 42 番台さんに話しかける腹巻き */ (k,C)=>{ k.cyl(0.5,0.5,0.6,C.pink,[0,0,0],null,true); for(let i=-2;i<=2;i++) k.tor(0.505,0.012,C.red,[0,i*0.12,0],[HP,0,0]); k.label('ゆうき',0.36,0.2,[0,0,0.52],null,{bg:'#fff8e0'}); },
 /* 43 カポーンの残響を測る定規 */ (k,C)=>{ k.box(1.4,0.22,0.03,C.yellow,[0,0,0]); for(let i=0;i<=14;i++) k.box(0.012,i%5?0.05:0.1,0.034,C.dark,[-0.65+i*0.093,0.11-(i%5?0.025:0.05),0]);
-  k.label('単位はカポ',0.6,0.1,[0,-0.04,0.017],null,{border:false,bg:'#f0bd1e'}); oke(k,C,0.4,0.36,0,0.6); k.g.rotation.z=0.1; },
-/* 44 湯船専用VRゴーグル */ (k,C)=>{ k.rb(0.9,0.46,0.4,C.dark,[0,0,0.1]); k.box(0.7,0.3,0.02,C.navy,[0,0,0.305]); k.label('湯',0.24,0.24,[0,0,0.317],null,{bg:'#20335c',fg:'#7fd4ff',border:false}); k.tor(0.45,0.04,C.gray,[0,0,-0.1],[-HP,0,0],Math.PI);
+  k.label('たんいはカポ',0.6,0.1,[0,-0.04,0.017],null,{border:false,bg:'#f0bd1e'}); oke(k,C,0.4,0.36,0,0.6); k.g.rotation.z=0.1; },
+/* 44 湯船専用VRゴーグル */ (k,C)=>{ k.rb(0.9,0.46,0.4,C.dark,[0,0,0.1]); k.box(0.7,0.3,0.02,C.navy,[0,0,0.305]); k.label('ゆ',0.24,0.24,[0,0,0.317],null,{bg:'#20335c',fg:'#7fd4ff',border:false}); k.tor(0.45,0.04,C.gray,[0,0,-0.1],[-HP,0,0],Math.PI);
   k.sph(0.08,C.water,[0.5,0.4,0.1]); k.cone(0.066,0.14,C.water,[0.5,0.5,0.1]); },
 /* 45 一杯を二杯に見せるコップ */ (k,C)=>{ k.cyl(0.26,0.2,0.6,TG,[-0.15,0,0],null,true); k.cyl(0.235,0.2,0.36,C.orange,[-0.15,-0.11,0]); const gm=new T.MeshStandardMaterial({color:0xee7a1c,transparent:true,opacity:0.3,depthWrite:false}); k.own.push(gm);
-  k.cyl(0.26,0.2,0.6,TG,[0.38,0,0],null,true); k.cyl(0.235,0.2,0.36,gm,[0.38,-0.11,0]).renderOrder=61; k.label('2杯?',0.3,0.13,[0.1,0.45,0]); k.cyl(0.5,0.5,0.03,C.wood,[0.1,-0.32,0]); },
+  k.cyl(0.26,0.2,0.6,TG,[0.38,0,0],null,true); k.cyl(0.235,0.2,0.36,gm,[0.38,-0.11,0]).renderOrder=61; k.label('2はい?',0.3,0.13,[0.1,0.45,0]); k.cyl(0.5,0.5,0.03,C.wood,[0.1,-0.32,0]); },
 /* 46 ロッカーの鍵をなくす練習機 */ (k,C)=>{ k.tor(0.3,0.05,C.teal,[-0.25,0.15,0]); k.rb(0.22,0.12,0.08,C.teal,[-0.25,-0.16,0]); k.label('27',0.16,0.08,[-0.25,-0.16,0.045],null,{border:false});
   k.tor(0.08,0.02,M.brass,[-0.25,-0.3,0]); k.box(0.04,0.3,0.03,M.brass,[-0.25,-0.52,0]); k.box(0.1,0.04,0.03,M.brass,[-0.2,-0.6,0]); k.box(0.08,0.04,0.03,M.brass,[-0.21,-0.52,0]);
-  k.rb(0.5,0.5,0.4,C.orange,[0.4,-0.3,0]); k.cyl(0.12,0.12,0.02,C.black,[0.4,-0.04,0]); k.label('練習',0.34,0.16,[0.4,-0.32,0.205]); },
+  k.rb(0.5,0.5,0.4,C.orange,[0.4,-0.3,0]); k.cyl(0.12,0.12,0.02,C.black,[0.4,-0.04,0]); k.label('れんしゅう',0.34,0.16,[0.4,-0.32,0.205]); },
 /* 47 肩までつかった回数の万歩計 */ (k,C)=>{ k.rb(0.9,0.6,0.25,C.green,[0,0,0]); k.label('9999',0.6,0.24,[0,0.07,0.13],null,{bg:'#b9c6a0',fg:'#1c2a1c'}); k.cyl(0.05,0.05,0.03,C.yellow,[-0.32,-0.2,0.13],[HP,0,0]); k.cyl(0.05,0.05,0.03,C.red,[0.32,-0.2,0.13],[HP,0,0]);
-  k.box(0.3,0.5,0.04,C.dark,[0,0.05,-0.15]); k.tor(0.12,0.02,M.steel,[0.3,0.38,0]); k.label('肩まで',0.32,0.1,[0,-0.2,0.13],null,{border:false,bg:'#2f9a5f',fg:'#fff3d6'}); },
+  k.box(0.3,0.5,0.04,C.dark,[0,0.05,-0.15]); k.tor(0.12,0.02,M.steel,[0.3,0.38,0]); k.label('かたまで',0.32,0.1,[0,-0.2,0.13],null,{border:false,bg:'#2f9a5f',fg:'#fff3d6'}); },
 /* 48 「忘」だけ残るカレンダー */ (k,C)=>{ k.box(0.9,1.1,0.04,C.white,[0,0,0]); k.box(0.9,0.2,0.045,C.red,[0,0.45,0]); for(let i=0;i<5;i++) k.tor(0.035,0.01,M.steel,[-0.32+i*0.16,0.56,0],[0,HP,0]);
-  k.label('忘',0.7,0.7,[0,-0.08,0.022],null,{border:false,bg:'#f6f2e6'}); k.label('12月',0.3,0.12,[0,0.45,0.024],null,{border:false,bg:'#d9402b',fg:'#fff3d6'}); },
+  k.label('ぼう',0.7,0.7,[0,-0.08,0.022],null,{border:false,bg:'#f6f2e6'}); k.label('12月',0.3,0.12,[0,0.45,0.024],null,{border:false,bg:'#d9402b',fg:'#fff3d6'}); },
 /* 49 眠らない夜用の石まくら */ (k,C)=>{ const st=new T.MeshStandardMaterial({color:0x8c8c88,roughness:0.95,flatShading:true}); k.own.push(st); k.rock(0.5,st,[0,0,0],[1.5,0.55,0.9]); k.rock(0.12,st,[0.7,-0.2,0.3],[1,0.7,1]); k.rock(0.09,st,[-0.75,-0.22,0.2],[1,0.7,1]);
-  k.label('庚申',0.3,0.16,[0,0.02,0.47],[-0.2,0,0]); k.label('Zzz',0.3,0.14,[0.5,0.55,0],[0,0,0.2],{border:false,fg:'#20335c'}); k.box(0.36,0.03,0.03,C.red,[0.5,0.55,0.01],[0,0,0.75]); },
+  k.label('こうしん',0.3,0.16,[0,0.02,0.47],[-0.2,0,0]); k.label('Zzz',0.3,0.14,[0.5,0.55,0],[0,0,0.2],{border:false,fg:'#20335c'}); k.box(0.36,0.03,0.03,C.red,[0.5,0.55,0.01],[0,0,0.75]); },
 /* 50 風呂敷に包める風呂 */ (k,C)=>{ k.sph(0.5,C.green,[0,-0.1,0],[1.1,0.8,1]); k.cone(0.12,0.3,C.green,[-0.12,0.42,0],[0,0,0.6]); k.cone(0.12,0.3,C.green,[0.12,0.42,0],[0,0,-0.6]); k.sph(0.09,C.green,[0,0.3,0]);
-  k.label('風呂',0.32,0.18,[0,-0.1,0.5]); k.box(0.2,0.1,0.2,C.cream,[0.36,0.22,0.1],[0.3,0.2,0.4]); },
-/* 51 体を洗う順番ルーレット */ (k,C)=>{ const parts=['左ひじ','右ひざ','おでこ','かかと','背中','あご'], cols=['#d9402b','#f0bd1e','#2a63b8','#f3e7c3','#2f9a5f','#ee7a1c'];
+  k.label('ふろ',0.32,0.18,[0,-0.1,0.5]); k.box(0.2,0.1,0.2,C.cream,[0.36,0.22,0.1],[0.3,0.2,0.4]); },
+/* 51 体を洗う順番ルーレット */ (k,C)=>{ const parts=['左ひじ','右ひざ','おでこ','かかと','せなか','あご'], cols=['#d9402b','#f0bd1e','#2a63b8','#f3e7c3','#2f9a5f','#ee7a1c'];
   const tx=makeTex(512,512,(g,w)=>{ const c=w/2; parts.forEach((p,i)=>{ const a0=i/6*Math.PI*2, a1=(i+1)/6*Math.PI*2; g.beginPath(); g.moveTo(c,c); g.arc(c,c,c-4,a0,a1); g.closePath(); g.fillStyle=cols[i]; g.fill();
     g.save(); g.translate(c,c); g.rotate((a0+a1)/2); g.fillStyle=(i===1||i===3)?'#2a1c12':'#fff8e0'; g.font=DW()+' 44px '+DF; g.textAlign='center'; g.textBaseline='middle'; g.fillText(p,c*0.6,0); g.restore(); }); });
   const wm=new T.MeshStandardMaterial({map:tx,roughness:0.5}); k.own.push(wm,tx); k.cyl(0.6,0.6,0.02,C.dark,[0,0.1,0],[HP,0,0]); k.spin(k.disc(0.58,wm,[0,0.1,0.012]),'z',-1.6);
@@ -928,44 +940,44 @@ const MODELS=[
 /* 52 銭湯を持ち歩く取っ手 */ (k,C)=>{ k.box(1.1,0.5,0.7,C.cream,[0,-0.3,0]); k.box(0.72,0.06,0.8,C.navy,[-0.3,0.08,0],[0,0,0.5]); k.box(0.72,0.06,0.8,C.navy,[0.3,0.08,0],[0,0,-0.5]);
   k.cyl(0.07,0.09,0.8,C.gray,[0.42,0.3,-0.25]); k.steam(0.42,0.72,-0.25,0.8); k.label('ゆ',0.3,0.2,[0,-0.2,0.356],null,{bg:'#20335c',fg:'#f3e7c3',border:false}); k.box(0.3,0.22,0.02,C.woodD,[0,-0.44,0.35]);
   k.tor(0.3,0.05,C.red,[0,0.45,0],null,Math.PI); k.cyl(0.05,0.05,0.38,C.red,[-0.3,0.27,0]); k.cyl(0.05,0.05,0.38,C.red,[0.3,0.27,0]); },
-/* 53 お湯を水に戻す機械 */ (k,C)=>{ k.cyl(0.26,0.26,0.7,C.red,[-0.5,0,0]); k.sph(0.26,C.red,[-0.5,0.35,0],[1,0.5,1]); k.label('湯',0.24,0.24,[-0.5,0,0.265],null,{bg:'#fff3d6',fg:'#d9402b'});
+/* 53 お湯を水に戻す機械 */ (k,C)=>{ k.cyl(0.26,0.26,0.7,C.red,[-0.5,0,0]); k.sph(0.26,C.red,[-0.5,0.35,0],[1,0.5,1]); k.label('ゆ',0.24,0.24,[-0.5,0,0.265],null,{bg:'#fff3d6',fg:'#d9402b'});
   k.cyl(0.26,0.26,0.7,C.blue,[0.5,0,0]); k.sph(0.26,C.blue,[0.5,0.35,0],[1,0.5,1]); k.label('水',0.24,0.24,[0.5,0,0.265],null,{bg:'#fff3d6',fg:'#2a63b8'});
   k.rb(0.44,0.5,0.4,C.gray,[0,-0.1,0]); k.cyl(0.14,0.14,0.05,C.yellow,[0,-0.05,0.22],[HP,0,0]); k.box(0.02,0.11,0.02,C.dark,[0,0,0.25]);
   k.cyl(0.04,0.04,0.5,M.steel,[-0.25,0.42,0],[0,0,HP]); k.cyl(0.04,0.04,0.5,M.steel,[0.25,0.42,0],[0,0,HP]); k.cyl(0.04,0.04,0.3,M.steel,[0,0.28,0]); k.box(1.5,0.08,0.6,C.dark,[0,-0.4,0]); k.cone(0.08,0.16,C.yellow,[0,0.56,0],[0,0,-HP]); },
 /* 54 この発明を説明する発明 */ (k,C)=>{ k.rb(0.6,0.5,0.4,C.purple,[-0.35,-0.35,0]); k.sph(0.07,C.white,[-0.45,-0.28,0.2]); k.sph(0.07,C.white,[-0.25,-0.28,0.2]); k.sph(0.03,C.black,[-0.45,-0.28,0.26]); k.sph(0.03,C.black,[-0.25,-0.28,0.26]);
-  k.cyl(0.02,0.02,0.5,M.steel,[-0.1,0.1,0],[0,0,-0.5]); k.label('この発明は|この発明を|説明します',0.9,0.6,[0.3,0.42,0],[0,0,0.05],{bg:'#fff8e0'}); k.spin(k.tor(0.16,0.025,C.red,[-0.55,0.12,0],null,Math.PI*1.5),'z',-3); },
+  k.cyl(0.02,0.02,0.5,M.steel,[-0.1,0.1,0],[0,0,-0.5]); k.label('このはつめいは|このはつめいを|せつめいします',0.9,0.6,[0.3,0.42,0],[0,0,0.05],{bg:'#fff8e0'}); k.spin(k.tor(0.16,0.025,C.red,[-0.55,0.12,0],null,Math.PI*1.5),'z',-3); },
 /* 55 無駄を省く機械 */ (k,C)=>{ k.cyl(0.4,0.32,0.7,C.gray,[0.3,-0.2,0],null,true); k.cyl(0.32,0.32,0.02,C.gray,[0.3,-0.54,0]); k.tor(0.4,0.025,C.dark,[0.3,0.15,0],[HP,0,0]);
-  k.rb(0.4,0.4,0.3,C.orange,[0.3,0.12,0],[0.3,0.2,0.5]); k.label('省',0.2,0.2,[0.34,0.2,0.2],[0.3,0.2,0.5],{border:false,bg:'#fff3d6'});
-  k.label('無駄',0.4,0.2,[-0.45,-0.3,0.1],[0,0.3,0],{bg:'#d9402b',fg:'#fff3d6'}); k.box(0.04,0.4,0.04,C.woodD,[-0.45,-0.5,0.08]); },
-/* 56 役に立たないことの保証書 */ (k,C)=>{ k.label('保証書|役に立ちません',1.0,0.75,[0,0,0],null,{bg:'#f6ecc8'}); k.box(1.06,0.81,0.012,M.gold,[0,0,-0.012]);
+  k.rb(0.4,0.4,0.3,C.orange,[0.3,0.12,0],[0.3,0.2,0.5]); k.label('はぶく',0.2,0.2,[0.34,0.2,0.2],[0.3,0.2,0.5],{border:false,bg:'#fff3d6'});
+  k.label('むだ',0.4,0.2,[-0.45,-0.3,0.1],[0,0.3,0],{bg:'#d9402b',fg:'#fff3d6'}); k.box(0.04,0.4,0.04,C.woodD,[-0.45,-0.5,0.08]); },
+/* 56 役に立たないことの保証書 */ (k,C)=>{ k.label('ほしょうしょ|やくに立ちません',1.0,0.75,[0,0,0],null,{bg:'#f6ecc8'}); k.box(1.06,0.81,0.012,M.gold,[0,0,-0.012]);
   k.cyl(0.1,0.1,0.015,C.red,[0.36,-0.25,0.012],[HP,0,0]); k.box(0.06,0.2,0.008,C.red,[0.32,-0.4,0.008],[0,0,0.2]); k.box(0.06,0.2,0.008,C.red,[0.4,-0.4,0.008],[0,0,-0.2]); },
 /* 57 湯気でできた金メダル */ (k,C)=>{ k.cyl(0.36,0.36,0.05,M.gold,[0,-0.2,0],[HP,0,0]); k.tor(0.36,0.03,M.gold,[0,-0.2,0]); k.label('金',0.3,0.3,[0,-0.2,0.03],null,{border:false,bg:'#f2bd3d',fg:'#8a5a08'});
   k.box(0.14,0.6,0.02,C.red,[-0.14,0.3,0],[0,0,-0.3]); k.box(0.14,0.6,0.02,C.blue,[0.14,0.3,0],[0,0,0.3]); k.steam(-0.25,-0.1,0.05,1.3); k.steam(0.05,0,0.06,1.6); k.steam(0.3,-0.12,0.05,1.2); },
 /* 58 全自動ガチャ回し機 */ (k,C)=>{ k.rb(0.6,0.5,0.5,C.red,[-0.2,-0.35,0]); k.rb(0.56,0.5,0.46,TG,[-0.2,0.15,0]); k.rb(0.62,0.08,0.52,C.red,[-0.2,0.44,0]);
   [[-0.32,0,0.05,C.blue],[-0.12,0,-0.05,C.yellow],[-0.22,0.12,0.08,C.green],[-0.05,0.02,0.12,C.pink]].forEach(b=>k.sph(0.09,b[3],[b[0],b[1],b[2]]));
   k.cyl(0.13,0.13,0.05,C.cream,[-0.2,-0.3,0.27],[HP,0,0]); k.spin(k.box(0.24,0.05,0.04,C.dark,[-0.2,-0.3,0.31]),'z',-4);
-  k.rb(0.3,0.36,0.3,C.teal,[0.5,-0.42,0.1]); k.cyl(0.03,0.03,0.62,M.steel,[0.12,-0.27,0.3],[0,0,HP+0.1]); k.sph(0.06,C.yellow,[0.5,-0.2,0.1]); k.sph(0.05,C.white,[0.45,-0.36,0.26]); k.sph(0.05,C.white,[0.57,-0.36,0.26]); k.label('全自動',0.3,0.1,[0.5,-0.5,0.255],null,{border:false}); },
+  k.rb(0.3,0.36,0.3,C.teal,[0.5,-0.42,0.1]); k.cyl(0.03,0.03,0.62,M.steel,[0.12,-0.27,0.3],[0,0,HP+0.1]); k.sph(0.06,C.yellow,[0.5,-0.2,0.1]); k.sph(0.05,C.white,[0.45,-0.36,0.26]); k.sph(0.05,C.white,[0.57,-0.36,0.26]); k.label('ぜんじどう',0.3,0.1,[0.5,-0.5,0.255],null,{border:false}); },
 /* 59 来年の自分に湯加減を聞く電話 */ (k,C)=>{ k.cyl(0.42,0.5,0.34,C.black,[0,-0.3,0]); k.cyl(0.22,0.22,0.03,C.cream,[0,-0.2,0.4],[HP*0.75,0,0]); for(let i=0;i<8;i++){ const a=i/8*Math.PI*2; k.sph(0.03,C.dark,[Math.cos(a)*0.15,-0.2+Math.sin(a)*0.105,0.42-Math.sin(a)*0.1]); }
   k.cyl(0.07,0.07,0.9,C.black,[0,0.12,0],[0,0,HP]); k.sph(0.14,C.black,[-0.45,0.08,0],[1,0.8,1]); k.sph(0.14,C.black,[0.45,0.08,0],[1,0.8,1]); k.box(0.1,0.2,0.1,C.black,[-0.2,-0.05,0]); k.box(0.1,0.2,0.1,C.black,[0.2,-0.05,0]);
-  k.label('来年',0.3,0.16,[0,0.42,0],[0,0,-0.08],{bg:'#fff8e0'}); },
+  k.label('らいねん',0.3,0.16,[0,0.42,0],[0,0,-0.08],{bg:'#fff8e0'}); },
 /* 60 逆さにしても出ないシャンプー */ (k,C)=>{ k.rb(0.5,0.8,0.3,C.teal,[0,0.1,0]); k.cyl(0.08,0.08,0.14,C.white,[0,-0.37,0]); k.cyl(0.14,0.14,0.06,C.white,[0,-0.47,0]); k.cyl(0.03,0.03,0.22,C.white,[0.1,-0.5,0],[0,0,HP]);
   k.label('でない',0.36,0.16,[0,0.15,0.155]); k.sph(0.035,C.water,[0.22,-0.6,0]); k.box(0.9,0.03,0.5,C.cream,[0,-0.66,0]); },
 /* 61 砂の入っていない砂時計 */ (k,C)=>{ k.cyl(0.36,0.36,0.06,C.woodD,[0,0.55,0]); k.cyl(0.36,0.36,0.06,C.woodD,[0,-0.55,0]); k.cyl(0.3,0.04,0.5,TG,[0,0.27,0]); k.cyl(0.04,0.3,0.5,TG,[0,-0.27,0]);
-  for(let i=0;i<3;i++){ const a=i/3*Math.PI*2; k.cyl(0.025,0.025,1.1,C.wood,[Math.cos(a)*0.32,0,Math.sin(a)*0.32]); } k.label('砂なし',0.34,0.12,[0,-0.55,0.37]); },
+  for(let i=0;i<3;i++){ const a=i/3*Math.PI*2; k.cyl(0.025,0.025,1.1,C.wood,[Math.cos(a)*0.32,0,Math.sin(a)*0.32]); } k.label('すななし',0.34,0.12,[0,-0.55,0.37]); },
 /* 62 鉄でできた浮き輪 */ (k,C)=>{ const im=new T.MeshStandardMaterial({color:0x55585c,metalness:1,roughness:0.5}); k.own.push(im); k.tor(0.42,0.16,im,[0,-0.05,0],[HP,0,0]); k.cyl(0.8,0.8,0.02,C.water,[0,0,0]); k.tor(0.7,0.012,C.white,[0,0.012,0],[HP,0,0]);
-  k.label('鉄製',0.3,0.16,[0,0.25,0],[-0.3,0,0]); k.g.rotation.x=0.6; },
+  k.label('てつ',0.3,0.16,[0,0.25,0],[-0.3,0,0]); k.g.rotation.x=0.6; },
 /* 63 アヒルのおもちゃのおもちゃ */ (k,C)=>{ k.sph(0.42,C.yellow,[0,-0.1,0],[1.15,0.85,0.95]); k.sph(0.27,C.yellow,[0.25,0.33,0]); k.cone(0.09,0.2,C.orange,[0.52,0.3,0],[0,0,-HP]); k.sph(0.04,C.black,[0.36,0.4,0.2]); k.sph(0.04,C.black,[0.36,0.4,-0.2]);
   k.cone(0.14,0.3,C.yellow,[-0.5,0.08,0],[0,0,0.9]); k.sph(0.2,C.yellow,[-0.05,-0.05,0.33],[1.2,0.6,0.4]); k.g.rotation.y=-0.5; },
 /* 64 富士山のない方を指す方位磁石 */ (k,C)=>{ k.cyl(0.55,0.55,0.12,M.brass,[0,0,0],[HP,0,0]); k.cyl(0.48,0.48,0.02,C.white,[0,0,0.065],[HP,0,0]);
   const n=k.grp([0,0,0.09]), a=new T.Mesh(new T.ConeGeometry(0.06,0.4,4),toyMat(C.red)), b=new T.Mesh(new T.ConeGeometry(0.06,0.4,4),toyMat(C.dark)); a.position.y=0.2; b.position.y=-0.2; b.rotation.z=Math.PI; n.add(a); n.add(b); n.rotation.z=-2.2; k.sway(n,'z',0.12,5);
   fuji(k,C,-0.62,0.5,0,0.6); k.label('こっちじゃない',0.7,0.12,[0,-0.68,0.05]); },
 /* 65 鳴らない呼び鈴 */ (k,C)=>{ k.cyl(0.5,0.55,0.08,C.dark,[0,-0.3,0]); const d=new T.Mesh(new T.SphereGeometry(0.42,24,12,0,Math.PI*2,0,HP),M.chrome); d.position.set(0,-0.26,0); d.scale.y=0.8; k.g.add(d);
-  k.cyl(0.05,0.05,0.12,M.chrome,[0,0.12,0]); k.sph(0.07,C.red,[0,0.2,0]); k.label('心の中でチーン',0.74,0.12,[0,-0.3,0.56]); },
+  k.cyl(0.05,0.05,0.12,M.chrome,[0,0.12,0]); k.sph(0.07,C.red,[0,0.2,0]); k.label('こころの中でチーン',0.74,0.12,[0,-0.3,0.56]); },
 /* 66 王冠でできた王冠 */ (k,C)=>{ k.cyl(0.42,0.42,0.3,M.goldDS,[0,-0.15,0],null,true); for(let i=0;i<8;i++){ const a=i/8*Math.PI*2; k.cone(0.1,0.3,M.gold,[Math.cos(a)*0.42,0.14,Math.sin(a)*0.42]); k.cyl(0.09,0.09,0.02,i%2?C.red:C.white,[Math.cos(a)*0.44,-0.15,Math.sin(a)*0.44],[0,-a,HP]); } },
 /* 67 番号を教えない下駄箱 */ (k,C)=>{ k.rb(1.1,1.0,0.4,C.wood,[0,0,0]); for(let i=0;i<3;i++) for(let j=0;j<3;j++){ k.box(0.3,0.27,0.02,C.woodD,[-0.34+i*0.34,-0.3+j*0.3,0.205]); k.sph(0.025,M.brass,[-0.24+i*0.34,-0.3+j*0.3,0.225]); }
   k.label('?',0.16,0.16,[-0.02,0,0.22],null,{border:false,bg:'#f0bd1e'}); },
 /* 68 湯船の底を見る潜望鏡 */ (k,C)=>{ k.cyl(0.12,0.12,0.9,C.navy,[0,0,0]); k.cyl(0.12,0.12,0.36,C.navy,[0.12,0.45,0],[0,0,HP]); k.cyl(0.12,0.12,0.36,C.navy,[-0.12,-0.45,0],[0,0,HP]); k.tor(0.12,0.02,M.brass,[0.3,0.45,0],[0,HP,0]); k.tor(0.12,0.02,M.brass,[-0.3,-0.45,0],[0,HP,0]);
-  k.cyl(0.7,0.7,0.02,C.water,[0.1,-0.1,0]); k.label('底',0.2,0.2,[0.62,0.45,0]); },
+  k.cyl(0.7,0.7,0.02,C.water,[0.1,-0.1,0]); k.label('そこ',0.2,0.2,[0.62,0.45,0]); },
 /* 69 「ぬるい」としか言わない温泉たまご */ (k,C)=>{ k.sph(0.36,C.white,[0,0.05,0],[1,1.25,1]); k.cyl(0.3,0.2,0.3,C.blue,[0,-0.35,0],null,true); k.cyl(0.2,0.24,0.06,C.blue,[0,-0.52,0]); k.sph(0.035,C.black,[-0.12,0.15,0.33]); k.sph(0.035,C.black,[0.12,0.15,0.33]); k.box(0.14,0.02,0.02,C.black,[0,0.02,0.36]);
   k.label('ぬるい',0.4,0.16,[0.45,0.5,0],[0,0,0.1],{bg:'#fff8e0'}); k.steam(-0.25,0.5,0,0.8); },
 /* 70 水滴メトロノーム */ (k,C)=>{ const pm=new T.Mesh(new T.CylinderGeometry(0.12,0.38,0.95,4),toyMat(C.woodD)); pm.rotation.y=Math.PI/4; k.g.add(pm); k.box(0.26,0.6,0.02,C.cream,[0,0,0.185],[-0.19,0,0]);
@@ -977,23 +989,23 @@ const MODELS=[
   const em=new T.MeshStandardMaterial({color:0xff7a2a,emissive:0xff5a10,emissiveIntensity:1.4}); k.own.push(em); k.box(0.3,0.22,0.02,em,[0,-0.15,0.385]); for(let i=-1;i<=1;i++) k.box(0.02,0.24,0.03,C.dark,[i*0.09,-0.15,0.395]);
   k.cyl(0.07,0.07,0.6,C.gray,[0.25,0.55,-0.15]); bottle(k,C,-0.08,0.44,0.05,0.9,C.milk); },
 /* 73 常温アイロン */ (k,C)=>{ k.rb(0.5,0.16,1.0,M.chrome,[0,-0.2,0]); k.rb(0.44,0.2,0.8,C.blue,[0,-0.04,-0.05]); k.box(0.1,0.2,0.1,C.dark,[0,0.14,0.2]); k.box(0.1,0.2,0.1,C.dark,[0,0.14,-0.3]); k.box(0.1,0.08,0.7,C.dark,[0,0.27,-0.05]);
-  k.label('常温',0.3,0.13,[0.225,-0.04,-0.05],[0,HP,0],{border:false}); k.g.rotation.set(0.2,-0.9,0); },
+  k.label('じょうおん',0.3,0.13,[0.225,-0.04,-0.05],[0,HP,0],{border:false}); k.g.rotation.set(0.2,-0.9,0); },
 /* 74 煙突そうじ用の短いブラシ */ (k,C)=>{ k.cyl(0.14,0.2,1.4,C.gray,[-0.2,0,0]); k.tor(0.15,0.02,C.dark,[-0.2,0.6,0],[HP,0,0]); k.tor(0.17,0.02,C.dark,[-0.2,0.2,0],[HP,0,0]); k.steam(-0.2,0.7,0,1);
   k.cyl(0.02,0.02,0.3,C.wood,[0.35,-0.5,0]); k.cyl(0.08,0.08,0.14,C.dark,[0.35,-0.3,0]); k.label('30cm',0.3,0.11,[0.4,-0.1,0]); k.label('23m',0.26,0.11,[-0.2,-0.1,0.2],null,{border:false,bg:'#f0bd1e'}); },
 /* 75 自宅用タオル返却ポスト */ (k,C)=>{ k.cyl(0.34,0.34,0.8,C.red,[0,0,0]); k.sph(0.36,C.red,[0,0.4,0],[1,0.45,1]); k.cyl(0.4,0.4,0.05,C.red,[0,0.38,0]); k.cyl(0.38,0.42,0.12,C.dark,[0,-0.46,0]); k.box(0.3,0.05,0.04,C.black,[0,0.18,0.33]);
   k.label('タオル',0.34,0.14,[0,-0.05,0.345],null,{bg:'#fff3d6',fg:'#d9402b'}); },
 /* 76 一人用の行列ロープ */ (k,C)=>{ for(const s of [-1,1]){ k.cyl(0.035,0.035,0.9,M.brass,[s*0.5,0,0]); k.cyl(0.2,0.22,0.05,M.brass,[s*0.5,-0.47,0]); k.sph(0.07,M.brass,[s*0.5,0.48,0]); }
-  k.tor(0.5,0.03,C.red,[0,0.4,0],[0,0,Math.PI],Math.PI).scale.y=0.45; k.label('最後尾',0.36,0.14,[0,0.66,0],null,{bg:'#fff8e0'}); },
-/* 77 片方だけ無音のスリッパ */ (k,C)=>{ k.rb(0.5,0.08,1.0,C.jade,[0,-0.1,0]); k.tor(0.22,0.06,C.jade,[0,-0.06,0.2],null,Math.PI).scale.z=3.2; k.label('無音',0.26,0.12,[0,-0.055,-0.25],[-HP,0,0],{border:false}); k.g.rotation.set(0.7,-0.4,0); },
+  k.tor(0.5,0.03,C.red,[0,0.4,0],[0,0,Math.PI],Math.PI).scale.y=0.45; k.label('ここがさいご',0.36,0.14,[0,0.66,0],null,{bg:'#fff8e0'}); },
+/* 77 片方だけ無音のスリッパ */ (k,C)=>{ k.rb(0.5,0.08,1.0,C.jade,[0,-0.1,0]); k.tor(0.22,0.06,C.jade,[0,-0.06,0.2],null,Math.PI).scale.z=3.2; k.label('音なし',0.26,0.12,[0,-0.055,-0.25],[-HP,0,0],{border:false}); k.g.rotation.set(0.7,-0.4,0); },
 /* 78 タオル掛け掛け */ (k,C)=>{ k.box(0.5,0.5,0.04,C.cream,[0,0.4,-0.05]); k.cyl(0.03,0.03,0.2,M.chrome,[0,0.4,0.05],[HP,0,0]); k.sph(0.05,M.chrome,[0,0.4,0.15]);
-  k.cyl(0.025,0.025,1.1,M.chrome,[0,-0.1,0.1],[0,0,HP]); k.cyl(0.02,0.02,0.69,M.chrome,[-0.25,0.14,0.1],[0,0,-0.81]); k.cyl(0.02,0.02,0.69,M.chrome,[0.25,0.14,0.1],[0,0,0.81]); k.label('タオル不可',0.56,0.12,[0,-0.3,0.1]); },
+  k.cyl(0.025,0.025,1.1,M.chrome,[0,-0.1,0.1],[0,0,HP]); k.cyl(0.02,0.02,0.69,M.chrome,[-0.25,0.14,0.1],[0,0,-0.81]); k.cyl(0.02,0.02,0.69,M.chrome,[0.25,0.14,0.1],[0,0,0.81]); k.label('タオルはダメ',0.56,0.12,[0,-0.3,0.1]); },
 /* 79 弱の弱マッサージチェア */ (k,C)=>{ k.rb(0.7,0.25,0.7,C.brown,[0,-0.2,0.05]); k.rb(0.7,0.9,0.22,C.brown,[0,0.3,-0.3],[-0.2,0,0]); k.rb(0.14,0.3,0.7,C.woodD,[-0.42,0,0.05]); k.rb(0.14,0.3,0.7,C.woodD,[0.42,0,0.05]); k.rb(0.6,0.2,0.3,C.brown,[0,-0.42,0.42],[0.5,0,0]);
-  k.sph(0.07,C.cream,[-0.15,0.45,-0.2]); k.sph(0.07,C.cream,[0.15,0.45,-0.2]); k.label('弱の弱',0.3,0.11,[0,-0.2,0.41],null,{border:false,bg:'#f0bd1e'}); k.g.rotation.y=-0.5; },
+  k.sph(0.07,C.cream,[-0.15,0.45,-0.2]); k.sph(0.07,C.cream,[0.15,0.45,-0.2]); k.label('じゃくのじゃく',0.3,0.11,[0,-0.2,0.41],null,{border:false,bg:'#f0bd1e'}); k.g.rotation.y=-0.5; },
 /* 80 石けんのかけらを足す石けん */ (k,C)=>{ k.rb(0.9,0.3,0.6,C.pink,[0,-0.15,0]); k.rb(0.3,0.08,0.2,C.white,[0.1,0.04,0.05],[0,0.4,0]); k.sph(0.06,C.white,[-0.3,0.05,0.1]); k.sph(0.04,C.white,[-0.2,0.04,0.2]); k.rb(1.1,0.08,0.8,C.jade,[0,-0.35,0]); k.g.rotation.x=0.45; },
 /* 81 靴下をのばして返す機械 */ (k,C)=>{ k.rb(0.8,0.6,0.5,C.purple,[0,0.15,0]); k.box(0.5,0.06,0.02,C.black,[0,0,0.255]); k.cyl(0.06,0.06,0.04,C.yellow,[-0.25,0.33,0.26],[HP,0,0]); k.cyl(0.06,0.06,0.04,C.red,[0.25,0.33,0.26],[HP,0,0]);
   k.box(0.44,0.02,0.5,C.red,[0,-0.02,0.5],[0.3,0,0]); k.box(0.44,0.02,0.16,C.white,[0,-0.085,0.71],[0.3,0,0]); k.label('のばすだけ',0.5,0.11,[0,0.18,0.256],null,{border:false}); },
 /* 82 風呂のフタのフタ */ (k,C)=>{ k.rb(1.2,0.4,0.8,C.cream,[0,-0.3,0]); for(let i=0;i<8;i++) k.box(0.14,0.04,0.84,i%2?C.jade:C.teal,[-0.525+i*0.15,-0.08,0]); k.rb(0.5,0.05,0.4,C.yellow,[0,-0.02,0]); k.sph(0.05,C.red,[0,0.03,0]); k.g.rotation.x=0.5; },
-/* 83 腰に手を当てる角度の指導ポスター */ (k,C)=>{ k.box(0.8,1.1,0.02,C.cream,[0,0,0]); k.label('正しい角度',0.7,0.14,[0,0.42,0.012],null,{bg:'#d9402b',fg:'#fff3d6',border:false});
+/* 83 腰に手を当てる角度の指導ポスター */ (k,C)=>{ k.box(0.8,1.1,0.02,C.cream,[0,0,0]); k.label('正しいかくど',0.7,0.14,[0,0.42,0.012],null,{bg:'#d9402b',fg:'#fff3d6',border:false});
   k.sph(0.09,C.dark,[0,0.22,0.02]); k.box(0.05,0.36,0.02,C.dark,[0,-0.02,0.02]); k.box(0.04,0.3,0.02,C.dark,[-0.07,-0.34,0.02],[0,0,-0.2]); k.box(0.04,0.3,0.02,C.dark,[0.07,-0.34,0.02],[0,0,0.2]);
   k.box(0.04,0.2,0.02,C.dark,[-0.1,0.02,0.02],[0,0,0.9]); k.box(0.04,0.2,0.02,C.dark,[-0.12,-0.08,0.02],[0,0,-0.9]); k.box(0.04,0.26,0.02,C.dark,[0.12,0.14,0.02],[0,0,-0.9]); k.cyl(0.035,0.035,0.12,C.white,[0.24,0.26,0.03]);
   k.label('人による',0.4,0.1,[0,-0.48,0.012],null,{border:false,bg:'#f1e6c8'}); },
@@ -1004,29 +1016,29 @@ const MODELS=[
   k.box(0.7,0.5,0.02,C.water,[0.55,0.15,-0.3]); fuji(k,C,0.55,0.1,-0.27,0.7); k.g.rotation.y=-0.6; },
 /* 86 自分を応援する小旗 */ (k,C)=>{ for(const s of [-1,1]){ k.cyl(0.02,0.02,1.0,C.wood,[s*0.2,0,0],[0,0,-s*0.4]); k.sway(k.label('がんばれ',0.5,0.3,[s*0.56,0.24,0],[0,0,-s*0.4],{bg:s<0?'#d9402b':'#2a63b8',fg:'#fff3d6',border:false}),'y',0.3,5+s); } k.sph(0.06,C.yellow,[0,-0.45,0]); },
 /* 87 背中を流す人を探す望遠鏡 */ (k,C)=>{ k.cyl(0.14,0.09,0.9,M.brass,[0,0.3,0],[0,0,-1.1]); k.cyl(0.155,0.155,0.08,C.dark,[0.4,0.5,0],[0,0,-1.1]); k.sph(0.07,C.dark,[0,0.22,0]);
-  for(let i=0;i<3;i++){ const a=i/3*Math.PI*2+0.5; k.cyl(0.02,0.02,0.85,C.woodD,[Math.cos(a)*0.2,-0.2,Math.sin(a)*0.2],[-Math.sin(a)*0.48,0,Math.cos(a)*0.48]); } k.label('遠い',0.3,0.14,[0.62,0.86,0]); },
+  for(let i=0;i<3;i++){ const a=i/3*Math.PI*2+0.5; k.cyl(0.02,0.02,0.85,C.woodD,[Math.cos(a)*0.2,-0.2,Math.sin(a)*0.2],[-Math.sin(a)*0.48,0,Math.cos(a)*0.48]); } k.label('とおい',0.3,0.14,[0.62,0.86,0]); },
 /* 88 何も書いていない付箋 */ (k,C)=>{ k.rb(0.8,0.3,0.8,C.yellow,[0,-0.15,0]); for(let i=1;i<6;i++) k.box(0.8,0.004,0.8,C.orange,[0,-0.3+i*0.05,0]); k.box(0.8,0.01,0.8,C.yellow,[0.03,0.02,0],[0,0.12,0.06]); k.cyl(0.03,0.03,0.7,C.blue,[0.62,-0.25,0.1],[HP,0,0.3]); k.g.rotation.set(0.6,0.3,0); },
 /* 89 年を越さないカウントダウン時計 */ (k,C)=>{ k.rb(1.1,0.6,0.35,C.dark,[0,0,0]); k.label('00:01',0.9,0.36,[0,0.02,0.18],null,{bg:'#1a0505',fg:'#ff4a2a'}); k.box(0.2,0.1,0.25,C.gray,[-0.35,-0.35,0]); k.box(0.2,0.1,0.25,C.gray,[0.35,-0.35,0]); k.cyl(0.06,0.06,0.05,C.red,[0.4,0.33,0]); },
 /* 90 一回だけつける除夜の鐘 */ (k,C)=>{ k.box(0.08,1.2,0.08,C.woodD,[-0.6,0,0]); k.box(0.08,1.2,0.08,C.woodD,[0.6,0,0]); k.box(1.4,0.08,0.1,C.woodD,[0,0.6,0]); k.cyl(0.02,0.02,0.2,C.dark,[0,0.48,0]);
   const bm=new T.MeshStandardMaterial({color:0x4a6a58,metalness:0.8,roughness:0.5}); k.own.push(bm); k.cyl(0.24,0.3,0.55,bm,[0,0.1,0]); k.sph(0.24,bm,[0,0.37,0],[1,0.5,1]); k.tor(0.3,0.03,bm,[0,-0.17,0],[HP,0,0]);
-  const lg=k.cyl(0.05,0.05,0.5,C.wood,[0.6,0.05,0.16],[0,0,HP]); k.ticks.push(t=>{ lg.position.x=0.62-Math.max(0,Math.sin(t*2))*0.1; }); k.label('1回だけ',0.4,0.12,[0,-0.5,0.1]); },
+  const lg=k.cyl(0.05,0.05,0.5,C.wood,[0.6,0.05,0.16],[0,0,HP]); k.ticks.push(t=>{ lg.position.x=0.62-Math.max(0,Math.sin(t*2))*0.1; }); k.label('1かいだけ',0.4,0.12,[0,-0.5,0.1]); },
 /* 91 全部「まだ」のサイコロ */ (k,C)=>{ k.rb(0.8,0.8,0.8,C.white,[0,0,0]); k.label('まだ',0.5,0.3,[0,0,0.405],null,{border:false,bg:'#f6f2e6',fg:'#d9402b'}); k.label('まだ',0.5,0.3,[0.405,0,0],[0,HP,0],{border:false,bg:'#f6f2e6'}); k.label('まだ',0.5,0.3,[0,0.405,0],[-HP,0,0],{border:false,bg:'#f6f2e6'}); k.g.rotation.set(0.5,-0.6,0); },
 /* 92 透明なのれん */ (k,C)=>{ k.cyl(0.03,0.03,1.0,C.woodD,[-0.55,0,0]); k.cyl(0.03,0.03,1.0,C.woodD,[0.55,0,0]); k.cyl(0.025,0.025,1.2,C.wood,[0,0.45,0],[0,0,HP]); k.box(0.3,0.04,0.3,C.woodD,[-0.55,-0.5,0]); k.box(0.3,0.04,0.3,C.woodD,[0.55,-0.5,0]);
-  for(let i=0;i<3;i++) k.sway(k.box(0.33,0.45,0.005,TG,[-0.35+i*0.35,0.21,0]),'x',0.12,2+i*0.4); k.label('たぶん営業中',0.66,0.12,[0,-0.3,0.1]); },
+  for(let i=0;i<3;i++) k.sway(k.box(0.33,0.45,0.005,TG,[-0.35+i*0.35,0.21,0]),'x',0.12,2+i*0.4); k.label('たぶんやってる',0.66,0.12,[0,-0.3,0.1]); },
 /* 93 ふつうに便利な牛乳自販機 */ (k,C)=>{ k.rb(0.8,1.3,0.5,C.white,[0,0,0]); k.box(0.62,0.46,0.02,C.navy,[0,0.3,0.255]); for(let i=0;i<3;i++) bottle(k,C,-0.2+i*0.2,0.27,0.33,0.5,i===1?C.milk:C.white);
-  k.box(0.5,0.16,0.03,C.black,[0,-0.42,0.25]); k.box(0.03,0.1,0.02,C.black,[0.3,-0.12,0.256]); k.label('牛乳',0.36,0.14,[-0.05,-0.12,0.256],null,{bg:'#2a63b8',fg:'#fff3d6'}); k.label('失格',0.4,0.2,[0.2,0.62,0.3],[0,0,-0.25],{bg:'#d9402b',fg:'#fff3d6'}); },
+  k.box(0.5,0.16,0.03,C.black,[0,-0.42,0.25]); k.box(0.03,0.1,0.02,C.black,[0.3,-0.12,0.256]); k.label('ぎゅうにゅう',0.36,0.14,[-0.05,-0.12,0.256],null,{bg:'#2a63b8',fg:'#fff3d6'}); k.label('しっかく',0.4,0.2,[0.2,0.62,0.3],[0,0,-0.25],{bg:'#d9402b',fg:'#fff3d6'}); },
 /* 94 脱衣所の天気図 */ (k,C)=>{ k.box(1.2,0.8,0.04,C.wood,[0,0.1,0]); k.box(0.52,0.66,0.02,C.cream,[-0.29,0.1,0.03]); k.box(0.52,0.66,0.02,C.water,[0.29,0.1,0.03]);
   k.sph(0.13,C.orange,[-0.29,0.2,0.06]); for(let i=0;i<8;i++){ const a=i/8*Math.PI*2; k.box(0.02,0.08,0.01,C.orange,[-0.29+Math.cos(a)*0.2,0.2+Math.sin(a)*0.2,0.05],[0,0,a-HP]); }
-  k.label('脱衣所',0.36,0.1,[-0.29,-0.14,0.045],null,{border:false,bg:'#f1e6c8'}); k.steam(0.2,0,0.06,0.9); k.steam(0.38,0.05,0.06,0.8); k.label('浴室',0.3,0.1,[0.29,-0.14,0.045],null,{border:false,bg:'#58b4d8'});
+  k.label('だついじょ',0.36,0.1,[-0.29,-0.14,0.045],null,{border:false,bg:'#f1e6c8'}); k.steam(0.2,0,0.06,0.9); k.steam(0.38,0.05,0.06,0.8); k.label('ふろば',0.3,0.1,[0.29,-0.14,0.045],null,{border:false,bg:'#58b4d8'});
   k.box(0.06,0.5,0.06,C.woodD,[-0.4,-0.5,-0.05]); k.box(0.06,0.5,0.06,C.woodD,[0.4,-0.5,-0.05]); },
 /* 95 銭湯に浮かべる銭湯 */ (k,C)=>{ k.rb(1.3,0.4,1.0,C.cream,[0,-0.3,0]); k.box(1.15,0.04,0.85,C.water,[0,-0.1,0]);
   k.box(0.5,0.24,0.34,C.cream,[0,0.04,0]); k.box(0.34,0.03,0.4,C.navy,[-0.13,0.2,0],[0,0,0.5]); k.box(0.34,0.03,0.4,C.navy,[0.13,0.2,0],[0,0,-0.5]); k.cyl(0.03,0.04,0.4,C.gray,[0.18,0.32,-0.08]); k.steam(0.18,0.52,-0.08,0.5);
   k.box(0.2,0.1,0.14,C.cream,[0,-0.03,0.26]); k.box(0.16,0.02,0.1,C.water,[0,0.015,0.26]); k.tor(0.42,0.01,C.white,[0,-0.075,0],[HP,0,0]); k.g.rotation.x=0.35; },
 /* 96 実物大の富士山 */ (k,C)=>{ fuji(k,C,0,0.1,0,3.2); k.box(2.2,0.05,1.6,C.green,[0,-0.5,0]); k.sph(0.07,C.red,[0.85,-0.4,0.5]); k.label('入りません',0.56,0.13,[0.75,-0.2,0.55]); k.sph(0.12,C.white,[-0.55,0.75,0.1],[1.6,0.6,1]); k.sph(0.1,C.white,[0.6,0.55,-0.1],[1.6,0.6,1]); },
-/* 97 何もしないAI */ (k,C)=>{ k.rb(0.9,0.7,0.5,C.cream,[0,0.2,0]); k.label('考え中です…',0.74,0.3,[0,0.22,0.255],null,{bg:'#0d1a2a',fg:'#7fd4ff'}); k.box(0.3,0.12,0.3,C.cream,[0,-0.2,0]); k.rb(1.0,0.08,0.6,C.gray,[0,-0.3,0]);
+/* 97 何もしないAI */ (k,C)=>{ k.rb(0.9,0.7,0.5,C.cream,[0,0.2,0]); k.label('かんがえ中です…',0.74,0.3,[0,0.22,0.255],null,{bg:'#0d1a2a',fg:'#7fd4ff'}); k.box(0.3,0.12,0.3,C.cream,[0,-0.2,0]); k.rb(1.0,0.08,0.6,C.gray,[0,-0.3,0]);
   k.cyl(0.02,0.02,0.4,C.dark,[0.6,-0.2,0],[0,0,HP]); k.box(0.12,0.16,0.08,C.dark,[0.82,-0.2,0]); const lm=new T.MeshStandardMaterial({color:0xff5a3a,emissive:0xff2a10,emissiveIntensity:1}); k.own.push(lm); k.sph(0.035,lm,[0.36,-0.08,0.26]); k.ticks.push(t=>{ lm.emissiveIntensity=0.3+1.2*(0.5+0.5*Math.sin(t*4)); }); },
 /* 98 湯気で書いた設計図 */ (k,C)=>{ k.box(1.2,0.85,0.02,C.blue,[0,0,0]); for(let i=0;i<5;i++) k.box(1.12,0.006,0.004,C.water,[0,-0.3+i*0.15,0.013]); for(let i=0;i<7;i++) k.box(0.006,0.78,0.004,C.water,[-0.48+i*0.16,0,0.013]);
-  k.cyl(0.04,0.04,0.85,C.white,[-0.62,0,0.02]); k.cyl(0.04,0.04,0.85,C.white,[0.62,0,0.02]); k.steam(-0.3,0.1,0.05,1.2); k.steam(0,0.2,0.05,1.5); k.steam(0.3,0.05,0.05,1.1); k.label('消えた',0.34,0.13,[0.3,-0.3,0.02],[0,0,0.1],{border:false,bg:'#2a63b8',fg:'#cfe6ff'}); },
+  k.cyl(0.04,0.04,0.85,C.white,[-0.62,0,0.02]); k.cyl(0.04,0.04,0.85,C.white,[0.62,0,0.02]); k.steam(-0.3,0.1,0.05,1.2); k.steam(0,0.2,0.05,1.5); k.steam(0.3,0.05,0.05,1.1); k.label('きえた',0.34,0.13,[0.3,-0.3,0.02],[0,0,0.1],{border:false,bg:'#2a63b8',fg:'#cfe6ff'}); },
 /* 99 カプセル入りの空気 */ (k,C)=>{ k.cyl(0.5,0.55,0.12,C.woodD,[0,-0.5,0]); const d=new T.Mesh(new T.SphereGeometry(0.46,28,16,0,Math.PI*2,0,HP),TG); d.position.set(0,-0.44,0); d.scale.y=1.5; d.renderOrder=61; k.g.add(d); k.label('空気',0.36,0.16,[0,-0.5,0.56],null,{bg:'#f0bd1e'}); }
 ];
 function buildModel(idx){
@@ -1040,16 +1052,20 @@ function makeToy(idx,tier){ try{ return buildModel(idx); }catch(e){ return build
 const tweens=[];
 function tween(dur,fn,done){ tweens.push({t:0,dur:dur,fn:fn,done:done}); }
 function after(d,fn){ tween(d,null,fn); }
-function runTweens(dt){ for(let i=tweens.length-1;i>=0;i--){ const tw=tweens[i]; tw.t+=dt; const k=Math.min(1,tw.t/tw.dur); if(tw.fn) tw.fn(k); if(k>=1){ tweens.splice(tweens.indexOf(tw),1); if(tw.done) tw.done(); } } }
+function runTweens(dt){
+  for(let i=tweens.length-1;i>=0;i--){ const tw=tweens[i]; if(!tw) continue; tw.t+=dt; const k=Math.min(1,tw.t/tw.dur); let dead=k>=1;
+    try{ if(tw.fn) tw.fn(k); }catch(e){ dead=true; console.error(e); }
+    if(dead){ const j=tweens.indexOf(tw); if(j>=0) tweens.splice(j,1); try{ if(tw.done) tw.done(); }catch(e){ console.error(e); } } }
+}
 
 // ---------- state ----------
 const hint=$('#hint'), action=$('#action'), bottom=$('#bottom'), prog=$('#prog'), progI=$('#prog i'), card=$('#card');
 let state='idle', progress=0, dialDeg=0, tickAcc=0, ticks=0, autoTurn=0, holding=false, current=null, toy=null, viewMode='wide', drag=null, hintTimer=0, clockT=0;
-const UI={ idle:['湯コインをタップして入れる','コインを入れる'], coin:['チャリン…',null], ready:['ガチャ、ガチャ…',null], dispensing:['ガチャ、ガチャ…',null], out:['カプセルをタップして開ける','あける'], opening:['',null], reveal:['',null], reset:['',null], peek:['',null] };
+const UI={ idle:['ゆコインをタップして入れる','コインを入れる'], coin:['チャリン…',null], ready:['ガチャ、ガチャ…',null], dispensing:['ガチャ、ガチャ…',null], out:['カプセルをタップしてあける','あける'], opening:['',null], reveal:['',null], reset:['',null], peek:['',null] };
 function setState(s){
   state=s; const u=UI[s]; hint.textContent=u[0]; hint.hidden=!u[0]; hint.classList.remove('warn'); hintTimer=0;
   if(u[1]) action.textContent=u[1]; action.disabled=!u[1];
-  bottom.classList.toggle('off',s==='opening'||s==='reveal'||s==='peek'); $('#qrTag').classList.toggle('off',s==='opening'||s==='reveal'||s==='peek'); prog.classList.toggle('on',s==='ready'); if(s==='ready') progI.style.width='0%';
+  bottom.classList.toggle('off',s==='opening'||s==='reveal'||s==='peek'); $('#qrTag').classList.toggle('off',s==='opening'||s==='reveal'||s==='peek'); $('#demoBtn').classList.toggle('off',s==='opening'||s==='reveal'||s==='peek'); prog.classList.toggle('on',s==='ready'); if(s==='ready') progI.style.width='0%';
 }
 function warn(msg){ hint.textContent=msg; hint.hidden=false; hint.classList.add('warn'); hintTimer=1.6; }
 
@@ -1063,14 +1079,15 @@ function draw(kind){
   else { const dk=decks[tier]; if(!dk.length){ pool.forEach(n=>dk.push(n)); shuffle(dk); if(dk.length>1&&dk[dk.length-1]===lastIdx) dk.unshift(dk.pop()); } i=dk.pop(); }
   lastIdx=i; return {i:i,tier:tier,name:INV[i][1],desc:INV[i][2]};
 }
+function drawDemo(kind){ const tier=kind==='g'?3:kind==='s'?2:1, pool=[]; INV.forEach((v,n)=>{ if(v[0]===tier&&n!==lastIdx) pool.push(n); }); const i=pool[Math.floor(Math.random()*pool.length)]; lastIdx=i; return {i:i,tier:tier,name:INV[i][1],desc:INV[i][2]}; }
 const SEEN_KEY='muda-gacha.seen.v1'; let seen=new Set();
 try{ const s=JSON.parse(localStorage.getItem(SEEN_KEY)||'[]'); if(Array.isArray(s)) seen=new Set(s.filter(n=>Number.isInteger(n)&&n>=0&&n<INV.length)); }catch(e){}
 function saveSeen(){ try{ localStorage.setItem(SEEN_KEY,JSON.stringify(Array.from(seen))); }catch(e){} $('#zCount').textContent=seen.size; }
 $('#zCount').textContent=seen.size;
 const fresh=new Set(); let revealInv=null;
-function renderCard(inv,isNew,peekMode){
-  $('#cNo').textContent='無駄発明 第'+String(inv.i+1).padStart(3,'0')+'号'; $('#cName').textContent=inv.name; $('#cDesc').textContent=inv.desc;
-  $('#cStars').textContent=TIER_STAR[inv.tier]; $('#cTier').textContent=TIER_NAME[inv.tier]; $('#cNew').hidden=!isNew; $('#again').textContent=peekMode?'図鑑にもどる':'もう一回まわす';
+function renderCard(inv,isNew,peekMode,demoFlag){
+  $('#cNo').textContent='むだはつめい '+(inv.i+1)+'ごう'; $('#cName').textContent=inv.name; $('#cDesc').textContent=inv.desc;
+  $('#cStars').textContent=TIER_STAR[inv.tier]; $('#cTier').textContent=TIER_NAME[inv.tier]; $('#cNew').hidden=!(isNew||demoFlag); $('#cNew').textContent=demoFlag?'デモ':'はじめて！'; $('#again').textContent=peekMode?'ずかんにもどる':'もう1かいまわす';
 }
 function fillCard(inv){ const isNew=!seen.has(inv.i); renderCard(inv,isNew,false); revealInv=inv; if(isNew){ seen.add(inv.i); fresh.add(inv.i); saveSeen(); } }
 
@@ -1084,7 +1101,7 @@ function insertCoin(){
     tween(0.22,k=>{ coin.position.z=lerp(FRONT+0.15,FRONT-0.1,k); },()=>{ coin.visible=false; progress=0; tickAcc=0; setState('ready'); autoTurn=360; });
   });
 }
-function lockedWiggle(){ sfx.lock(); warn('先に湯コインを入れてください'); const base=-dialDeg*Math.PI/180; tween(0.3,k=>{ dial.rotation.z=base+Math.sin(k*Math.PI*3)*0.09*(1-k); }); }
+function lockedWiggle(){ sfx.lock(); warn('さきにゆコインを入れてね'); const base=-dialDeg*Math.PI/180; tween(0.3,k=>{ dial.rotation.z=base+Math.sin(k*Math.PI*3)*0.09*(1-k); }); }
 function turnDial(deg){
   if(state!=='ready'||deg<=0) return; dialDeg+=deg; progress+=deg; tickAcc+=deg; dial.rotation.z=-dialDeg*Math.PI/180;
   while(tickAcc>=18){ tickAcc-=18; ticks++; sfx.ratchet(); buzz(6); if(ticks%2===0) agitate(0.55); }
@@ -1127,7 +1144,7 @@ function closePeek(toZukan){
   layout(); if(toZukan) openZukan(true);
 }
 function openCapsule(){
-  if(state!=='out'||!current) return; const cap=current, inv=draw(cap.userData.kind); fillCard(inv); setState('opening');
+  if(state!=='out'||!current) return; const cap=current, inv=demo?drawDemo(cap.userData.kind):draw(cap.userData.kind); if(demo){ renderCard(inv,false,false,true); revealInv=inv; } else fillCard(inv); setState('opening');
   viewMode='wide'; camS.tyaw=0; camS.tpitch=0; layout();
   cap.traverse(o=>{ o.renderOrder=60; }); anchor.attach(cap);
   const p0=cap.position.clone(), q0=cap.quaternion.clone(), s0=cap.scale.x, qI=new T.Quaternion(), Z=new T.Vector3();
@@ -1146,7 +1163,7 @@ function pop(cap,inv){
   tween(0.5,k=>{ const e=eOut(k), s=Math.max(0.001,1-eIO(clamp((k-0.35)/0.65,0,1)));
     top.position.set(e*0.16,e*0.34,0); top.rotation.z=-e*1.2; bot.position.y=band.position.y=-e*0.3; paper.position.y=py-e*0.3;
     top.scale.setScalar(s); bot.scale.setScalar(s); band.scale.setScalar(s); paper.scale.setScalar(s); },()=>{ anchor.remove(cap); current=null; });
-  tween(0.55,k=>{ toy.scale.setScalar(Math.max(0.001,eBack(k)*TOY_S)); burst.material.opacity=burst.userData.to*k; });
+  const tp=toy; tween(0.55,k=>{ if(toy!==tp) return; tp.scale.setScalar(Math.max(0.001,eBack(k)*TOY_S)); burst.material.opacity=burst.userData.to*k; });
   after(0.35,()=>{ card.classList.add('on'); setState('reveal'); layout(); });
 }
 function again(){
@@ -1202,7 +1219,7 @@ action.addEventListener('pointerdown',e=>{ ensureAudio(); if(state==='ready') ho
 ['pointerup','pointercancel','pointerleave'].forEach(ev=>action.addEventListener(ev,()=>{ holding=false; }));
 action.addEventListener('click',e=>{ if(e.detail===0) actTap(); });
 $('#again').addEventListener('click',()=>{ if(state==='peek') closePeek(true); else again(); });
-$('#muteBtn').addEventListener('click',e=>{ muted=!muted; ensureAudio(); if(master) master.gain.value=muted?0:0.9; e.currentTarget.classList.toggle('muted',muted); e.currentTarget.setAttribute('aria-label',muted?'音を出す':'音を切る'); e.currentTarget.setAttribute('aria-pressed',String(muted)); });
+$('#muteBtn').addEventListener('click',e=>{ muted=!muted; ensureAudio(); applyVolume(); e.currentTarget.classList.toggle('muted',muted); e.currentTarget.setAttribute('aria-label',muted?'音を出す':'音を切る'); e.currentTarget.setAttribute('aria-pressed',String(muted)); });
 
 // collection: a shelf of item pictures; tapping one brings the item back
 const zukan=$('#zukan'), zList=$('#zList'), zReset=$('#zReset'); let resetArmed=false, zScroll=0, tQueue=[];
@@ -1227,14 +1244,14 @@ function pumpThumbs(){
   let n=0; while(tQueue.length&&n<4){ const i=tQueue.shift(), url=makeThumb(i), im=zList.querySelector('img[data-i="'+i+'"]'); if(im&&url) im.src=url; n++; }
   if(n) render(); if(tQueue.length) requestAnimationFrame(pumpThumbs);
 }
-function rankName(n){ return n>=INV.length?'無駄の神':n>=70?'無駄の達人':n>=40?'無駄博士':n>=15?'無駄研究員':'無駄見習い'; }
+function rankName(n){ return n>=INV.length?'むだのかみさま':n>=70?'むだのたつじん':n>=40?'むだはかせ':n>=15?'むだけんきゅういん':'むだみならい'; }
 function renderZukan(){
-  const n=seen.size; $('#zSub').innerHTML=n?'<b class="d">'+n+'</b> / '+INV.length+'種を発見　称号「'+rankName(n)+'」':'まずは1回まわしてみよう';
+  const n=seen.size; $('#zSub').innerHTML=n?'見つけたかず <b class="d">'+n+'</b> / '+INV.length+'　<span class="z-rank">「'+rankName(n)+'」</span>':'まずは1かいまわしてみよう';
   $('#zBar').style.width=(n/INV.length*100)+'%';
   let html='', k=0; tQueue=[];
   for(let t=3;t>=1;t--){
     const ids=[]; INV.forEach((v,i)=>{ if(v[0]===t) ids.push(i); }); const got=ids.filter(i=>seen.has(i)).length, all=got===ids.length;
-    html+='<div class="z-tier d'+(all?' done':'')+'"><span>'+TIER_STAR[t]+' '+TIER_NAME[t]+'</span><span>'+(all?'制覇 ':'')+got+'/'+ids.length+'</span></div><div class="z-grid">';
+    html+='<div class="z-tier d'+(all?' done':'')+'"><span>'+TIER_STAR[t]+' '+TIER_NAME[t]+'</span><span>'+(all?'ぜんぶ見つけた！ ':'')+got+'/'+ids.length+'</span></div><div class="z-grid">';
     ids.forEach(i=>{ const no=String(i+1).padStart(3,'0');
       if(seen.has(i)){ const u=thumbs.get(i)||''; if(!u) tQueue.push(i);
         html+='<button type="button" class="z-item got t'+t+'" data-i="'+i+'" style="--d:'+(Math.min(k,24)*0.025)+'s"><span class="z-pic"><img data-i="'+i+'" alt="" src="'+(u||BLANK)+'"></span>'+(fresh.has(i)?'<span class="z-new d">NEW</span>':'')+'<span class="z-no">No.'+no+'</span><span class="z-name">'+INV[i][1]+'</span></button>'; k++; }
@@ -1244,13 +1261,13 @@ function renderZukan(){
   }
   zList.innerHTML=html; if(tQueue.length) requestAnimationFrame(pumpThumbs);
 }
-function openZukan(keep){ resetArmed=false; zReset.textContent='図鑑をリセット'; renderZukan(); zukan.classList.add('on'); zList.scrollTop=keep?zScroll:0; }
+function openZukan(keep){ resetArmed=false; zReset.textContent='ずかんをリセット'; renderZukan(); zukan.classList.add('on'); zList.scrollTop=keep?zScroll:0; }
 function closeZukan(){ if(zukan.classList.contains('on')) zScroll=zList.scrollTop; zukan.classList.remove('on'); }
 $('#zukanBtn').addEventListener('click',()=>{ if(state==='peek') closePeek(true); else openZukan(false); });
 $('#zClose').addEventListener('click',closeZukan);
 zukan.addEventListener('click',e=>{ if(e.target===zukan) closeZukan(); });
 zList.addEventListener('click',e=>{ const b=e.target.closest?e.target.closest('.z-item.got'):null; if(b) openPeek(+b.dataset.i); });
-zReset.addEventListener('click',()=>{ if(!resetArmed){ resetArmed=true; zReset.textContent='もう一度押すと消えます'; return; } seen.clear(); fresh.clear(); saveSeen(); resetArmed=false; zReset.textContent='図鑑をリセット'; renderZukan(); });
+zReset.addEventListener('click',()=>{ if(!resetArmed){ resetArmed=true; zReset.textContent='もういちどおすときえます'; return; } seen.clear(); fresh.clear(); saveSeen(); resetArmed=false; zReset.textContent='ずかんをリセット'; renderZukan(); });
 
 // ---------- share QR ----------
 // Hosted on its own (for example on Vercel): the QR shares this page's own address, made with the QR library.
@@ -1275,9 +1292,58 @@ $('#qrSave').addEventListener('click',()=>{ const v=$('#qrInput').value.trim(), 
 $('#qrReset').addEventListener('click',()=>{ qrUrl=QR_DEFAULT; try{ localStorage.removeItem(QR_KEY); }catch(e){} refreshQR(); $('#qrMsg').textContent='元のリンクに戻しました。'; });
 window.__qrReady=refreshQR; refreshQR();
 
+// ---------- watchdog ----------
+// Every in-between state normally lasts under two seconds. If one lasts far longer, start over cleanly.
+let stuckT=0, stuckState='';
+function recover(){
+  tweens.length=0; peek=null;
+  if(toy){ anchor.remove(toy); try{ disposeToy(toy); }catch(e){} toy=null; }
+  current=null; scene.children.slice().forEach(o=>{ if(o.userData&&o.userData.kind&&!bodies.some(b=>b.mesh===o)) scene.remove(o); });
+  anchor.children.slice().forEach(o=>{ if(o!==burst&&o!==conf) anchor.remove(o); });
+  while(bodies.length<30) addCapsule(randKind(),true);
+  card.classList.remove('on'); backdrop.visible=false; backdrop.material.opacity=0; burst.material.opacity=0;
+  coin.visible=true; coin.position.copy(COIN_HOME); coin.rotation.set(0,0,0); coin.scale.setScalar(COIN_S);
+  autoTurn=0; holding=false; drag=null; progress=0; tickAcc=0; viewMode='wide'; setState('idle'); layout();
+}
+function watchdog(dt){
+  if(state!==stuckState){ stuckState=state; stuckT=0; return; }
+  if(state==='coin'||state==='ready'||state==='dispensing'||state==='opening'||state==='reset'){ stuckT+=dt; if(stuckT>12){ stuckT=0; recover(); } }
+}
+
+// ---------- demo mode ----------
+// Plays by itself when nobody has touched the screen for a while, or from the デモ button. Any touch hands control back.
+const demoBar=$('#demoBar'), demoBtn=$('#demoBtn'), IDLE_START=40, IDLE_FORCE=75; let demoT=0, demoSeen='', idleT=0, wl=null;
+function applyVolume(){ if(master) master.gain.value=muted?0:(demo?0.3:0.9); }
+function keepAwake(on){ try{
+  if(on){ if(navigator.wakeLock&&!wl&&document.visibilityState==='visible') navigator.wakeLock.request('screen').then(l=>{ wl=l; l.addEventListener('release',()=>{ if(wl===l) wl=null; }); }).catch(()=>{}); }
+  else if(wl){ const l=wl; wl=null; l.release().catch(()=>{}); } }catch(e){} }
+function startDemo(){
+  if(demo) return; if(peek) closePeek(false); closeZukan(); qrBox.classList.remove('on');
+  demo=true; demoSeen=state; demoT=state==='reveal'?5:0; demoBar.classList.add('on'); demoBtn.classList.add('live'); demoBtn.textContent='デモ中'; demoBtn.setAttribute('aria-label','デモモードを止める'); applyVolume(); keepAwake(true);
+}
+function stopDemo(){
+  if(!demo) return; demo=false; idleT=0; demoBar.classList.remove('on'); demoBtn.classList.remove('live'); demoBtn.textContent='デモ'; demoBtn.setAttribute('aria-label','デモモードを始める'); applyVolume(); keepAwake(false);
+  if(state==='reveal') again();
+  // touched while the capsule is opening: that item becomes the visitor's own result
+  else if(state==='opening'&&revealInv){ const isNew=!seen.has(revealInv.i); renderCard(revealInv,isNew,false,false); if(isNew){ seen.add(revealInv.i); fresh.add(revealInv.i); saveSeen(); } }
+}
+function demoTick(dt){
+  if(demo){ if(state!==demoSeen){ demoSeen=state; demoT=0; } demoT+=dt;
+    if(state==='idle'&&demoT>1.2) insertCoin(); else if(state==='out'&&demoT>1.3) openCapsule(); else if(state==='reveal'&&demoT>7) again();
+    return; }
+  idleT+=dt; if(idleT<IDLE_START) return;
+  const busy=!!peek||zukan.classList.contains('on')||qrBox.classList.contains('on');
+  if(busy&&idleT<IDLE_FORCE) return;
+  if(busy||state==='idle'||state==='reveal'||state==='out') startDemo();
+}
+function userInput(e){ idleT=0; if(demo&&!(e&&e.target===demoBtn)) stopDemo(); }
+['pointerdown','keydown','wheel'].forEach(ev=>window.addEventListener(ev,userInput,true));
+demoBtn.addEventListener('click',()=>{ if(demo) stopDemo(); else startDemo(); });
+document.addEventListener('visibilitychange',()=>{ if(demo&&document.visibilityState==='visible') keepAwake(true); });
+
 // ---------- loop ----------
 function update(dt){
-  clockT+=dt; runTweens(dt);
+  clockT+=dt; runTweens(dt); demoTick(dt); watchdog(dt);
   if(state==='ready'&&(holding||autoTurn>0)){ const d=330*dt; autoTurn=Math.max(0,autoTurn-d); turnDial(d); }
   stepPhysics(dt);
   if(hintTimer>0){ hintTimer-=dt; if(hintTimer<=0){ hint.classList.remove('warn'); hint.textContent=UI[state][0]; hint.hidden=!UI[state][0]; } }
@@ -1297,12 +1363,12 @@ function update(dt){
 }
 function render(){ renderer.render(scene,camera); }
 let last=0;
-function raf(ts){ const dt=Math.min(1/30,Math.max(0.001,(ts-last)/1000)); last=ts; update(dt); render(); requestAnimationFrame(raf); }
+function raf(ts){ requestAnimationFrame(raf); const dt=Math.min(1/30,Math.max(0.001,(ts-last)/1000)); last=ts; try{ update(dt); render(); }catch(e){ console.error(e); } }
 
 layout(); camS.d=camS.td; camS.look.copy(camS.tlook); view.x=view.tx; view.y=view.ty; setState('idle');
 update(1/60); render(); veil.classList.add('off');
 window.__gacha={ step(n,dt){ for(let i=0;i<n;i++) update(dt||1/60); render(); }, state(){ return state; }, insertCoin:insertCoin, turn:turnDial, open:openCapsule, again:again, force(kind){ if(current) current.userData.kind=kind; },
-  mark(n){ for(let i=0;i<n;i++){ const j=(i*37)%INV.length; seen.add(j); if(i%5===0) fresh.add(j); } saveSeen(); }, zukan(){ openZukan(false); }, peek(i){ openPeek(i); }, unpeek(z){ closePeek(z); },
+  mark(n){ for(let i=0;i<n;i++){ const j=(i*37)%INV.length; seen.add(j); if(i%5===0) fresh.add(j); } saveSeen(); }, zukan(){ openZukan(false); }, peek(i){ openPeek(i); }, unpeek(z){ closePeek(z); }, demoOn(){ startDemo(); }, jam(){ tweens.length=0; }, bodies(){ return bodies.length; }, demoing(){ return demo; }, idle(sec){ idleT=sec; },
   sheet(from,count,cols){ const sc=new T.Scene(); sc.background=new T.Color(0x3a3028); sc.environment=scene.environment; sc.add(new T.HemisphereLight(0xffffff,0x554433,0.6)); const dl=new T.DirectionalLight(0xffffff,2.2); dl.position.set(-2,4,5); sc.add(dl);
     const rows=Math.ceil(count/cols), cam=new T.OrthographicCamera(0,cols*1.6,0,-rows*1.6,-10,10), bad=[];
     for(let i=0;i<count;i++){ let t; try{ t=buildModel(from+i); }catch(e){ bad.push((from+i)+': '+e.message); continue; } t.position.set((i%cols)*1.6+0.8,-Math.floor(i/cols)*1.6-0.8,0); t.rotation.set(0.16,0.35,0); t.userData.tick(1.3,0.016); sc.add(t); }
